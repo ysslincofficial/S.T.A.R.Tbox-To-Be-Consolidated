@@ -1,7 +1,7 @@
 [
   {
-    "id": "1779923120983-r367ou6",
-    "title": "Develop a revenue strategy for arts",
+    "id": "1779923408748-0hi6fyd",
+    "title": "Develop a revenue strategy for community",
     "category": "business",
     "priority": "high",
     "rationale": "Business dimension is underrepresented. A clear revenue model or value exchange framework will strengthen long-term sustainability.",
@@ -17,9 +17,31 @@
       "Small Business Development Center"
     ],
     "status": "pending",
-    "score": 95,
+    "score": 93,
     "source": "algorithmic",
     "notes": null,
-    "createdAt": "2026-05-27T23:05:20.982Z"
+    "createdAt": "2026-05-27T23:10:08.748Z"
+  },
+  {
+    "id": "1779923408748-3fer95z",
+    "title": "Launch a creative programming or events initiative",
+    "category": "creative",
+    "priority": "low",
+    "rationale": "Creative is present but has room for growth. Creative programming builds visibility, community engagement, and cultural credibility.",
+    "actions": [
+      "Brainstorm 3-5 creative event or programming concepts",
+      "Identify venues and partners for creative events",
+      "Develop a content calendar for creative outputs",
+      "Set metrics for creative engagement (attendance, shares, etc.)"
+    ],
+    "relatedResources": [
+      "National Endowment for the Arts",
+      "Small Business Development Center"
+    ],
+    "status": "pending",
+    "score": 27,
+    "source": "algorithmic",
+    "notes": null,
+    "createdAt": "2026-05-27T23:10:08.748Z"
   }
 ]

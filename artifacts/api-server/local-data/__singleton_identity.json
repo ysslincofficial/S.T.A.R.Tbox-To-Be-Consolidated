@@ -1,20 +1,23 @@
 {
   "id": "1779922683407-phh8o2g",
-  "name": "Test User",
-  "role": "Director",
-  "sector": "arts",
-  "region": "North America",
-  "goals": [
-    "build community programs",
-    "increase visibility"
-  ],
+  "name": "Community-focused Project Profile",
+  "role": "Community Organizer",
+  "sector": "community",
+  "region": "Chicago, USA",
+  "goals": [],
   "strengths": [
-    "creative vision"
+    "written communication"
   ],
   "interests": [
+    "community",
+    "creative",
+    "regional",
+    "visual",
     "music",
-    "cultural exchange"
+    "local",
+    "festival",
+    "chicago"
   ],
   "createdAt": "2026-05-27T22:58:03.407Z",
-  "updatedAt": "2026-05-27T23:05:20.979Z"
+  "updatedAt": "2026-05-27T23:10:08.746Z"
 }

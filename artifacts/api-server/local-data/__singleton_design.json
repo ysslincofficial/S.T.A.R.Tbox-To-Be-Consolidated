@@ -1,65 +1,63 @@
 {
   "fonts": [
     {
-      "name": "Playfair Display",
-      "category": "serif",
-      "rationale": "Authoritative and artistic — bridges editorial and fine art"
+      "name": "Inter",
+      "category": "sans-serif",
+      "rationale": "Highly legible and versatile across all screen sizes"
     },
     {
-      "name": "DM Sans",
-      "category": "sans-serif",
-      "rationale": "Clean companion for body text, balances the expressive serif"
+      "name": "Fraunces",
+      "category": "serif",
+      "rationale": "Distinctive serif that adds personality to headings"
     }
   ],
   "colorPalette": [
     {
-      "hex": "#1A1A2E",
-      "name": "Deep Indigo",
+      "hex": "#1E293B",
+      "name": "Slate Dark",
       "role": "primary"
     },
     {
-      "hex": "#E94560",
-      "name": "Vivid Rose",
+      "hex": "#7B2FBE",
+      "name": "Creative Violet",
       "role": "accent"
     },
     {
-      "hex": "#F5F5F5",
+      "hex": "#F8FAFC",
       "name": "Off White",
       "role": "background"
     },
     {
-      "hex": "#4A4A6A",
-      "name": "Slate Purple",
+      "hex": "#475569",
+      "name": "Slate Medium",
       "role": "secondary"
     },
     {
-      "hex": "#D4D4D4",
-      "name": "Light Gray",
+      "hex": "#E2E8F0",
+      "name": "Light Slate",
       "role": "neutral"
     }
   ],
-  "layoutStyle": "expressive-editorial",
+  "layoutStyle": "flexible-modular",
   "aestheticTags": [
-    "bold",
-    "expressive",
-    "gallery-inspired",
-    "high-contrast",
+    "clean",
+    "versatile",
+    "professional",
+    "structured",
     "community-forward",
     "cultural-forward",
     "regional-forward",
     "creative-forward",
     "urban",
     "grassroots",
-    "arts",
-    "visually-rich"
+    "arts"
   ],
   "inspirationSources": [
-    "Contemporary gallery spaces",
-    "Independent art publications",
-    "Street art culture",
-    "Cultural frameworks: Urban Arts Movement, Contemporary Arts Ecosystem, Cultural Community Practice, Global Arts Identity",
-    "Creative industry visual references"
+    "Modern editorial design",
+    "Modular systems",
+    "Information architecture",
+    "Cultural frameworks: Urban Arts Movement, Contemporary Arts Ecosystem, Cultural Community Practice, Global Arts Identity"
   ],
-  "rationale": "Arts sector identity calls for a gallery-inspired palette with strong contrast and expressive typography.",
-  "updatedAt": "2026-05-27T23:05:20.983Z"
+  "rationale": "A versatile foundation palette — refine by adding sector, cultural frameworks, and regional context.",
+  "updatedAt": "2026-05-27T23:10:08.749Z"
 }

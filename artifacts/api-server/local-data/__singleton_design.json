@@ -1,0 +1,65 @@
+{
+  "fonts": [
+    {
+      "name": "Playfair Display",
+      "category": "serif",
+      "rationale": "Authoritative and artistic — bridges editorial and fine art"
+    },
+    {
+      "name": "DM Sans",
+      "category": "sans-serif",
+      "rationale": "Clean companion for body text, balances the expressive serif"
+    }
+  ],
+  "colorPalette": [
+    {
+      "hex": "#1A1A2E",
+      "name": "Deep Indigo",
+      "role": "primary"
+    },
+    {
+      "hex": "#E94560",
+      "name": "Vivid Rose",
+      "role": "accent"
+    },
+    {
+      "hex": "#F5F5F5",
+      "name": "Off White",
+      "role": "background"
+    },
+    {
+      "hex": "#4A4A6A",
+      "name": "Slate Purple",
+      "role": "secondary"
+    },
+    {
+      "hex": "#D4D4D4",
+      "name": "Light Gray",
+      "role": "neutral"
+    }
+  ],
+  "layoutStyle": "expressive-editorial",
+  "aestheticTags": [
+    "bold",
+    "expressive",
+    "gallery-inspired",
+    "high-contrast",
+    "community-forward",
+    "cultural-forward",
+    "regional-forward",
+    "creative-forward",
+    "urban",
+    "grassroots",
+    "arts",
+    "visually-rich"
+  ],
+  "inspirationSources": [
+    "Contemporary gallery spaces",
+    "Independent art publications",
+    "Street art culture",
+    "Cultural frameworks: Urban Arts Movement",
+    "Creative industry visual references"
+  ],
+  "rationale": "Arts sector identity calls for a gallery-inspired palette with strong contrast and expressive typography.",
+  "updatedAt": "2026-05-27T22:58:17.355Z"
+}

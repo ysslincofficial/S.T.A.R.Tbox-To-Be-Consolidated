@@ -1,22 +1,38 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Analysis platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: identity
+    description: User profile and identity
+  - name: cultural-frameworks
+    description: Cultural and mindset frameworks
+  - name: integrations
+    description: External data integrations
+  - name: brainstorm
+    description: Brainstorm inputs and files
+  - name: ecosystem
+    description: Available resources and ecosystem
+  - name: recommendations
+    description: Structured actionable recommendations
+  - name: design
+    description: Design profile and suggestions
+  - name: inventory
+    description: Inventory of all stored data
+  - name: analyze
+    description: Algorithmic analysis engine
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +40,1149 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /identity:
+    get:
+      operationId: getIdentity
+      tags: [identity]
+      summary: Get user identity profile
+      responses:
+        "200":
+          description: Identity profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Identity"
+        "404":
+          description: Not set yet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: upsertIdentity
+      tags: [identity]
+      summary: Create or update identity profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IdentityInput"
+      responses:
+        "200":
+          description: Updated identity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Identity"
+
+  /cultural-frameworks:
+    get:
+      operationId: listCulturalFrameworks
+      tags: [cultural-frameworks]
+      summary: List all cultural frameworks
+      responses:
+        "200":
+          description: List of frameworks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CulturalFramework"
+    post:
+      operationId: createCulturalFramework
+      tags: [cultural-frameworks]
+      summary: Add a cultural framework
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CulturalFrameworkInput"
+      responses:
+        "201":
+          description: Created framework
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CulturalFramework"
+
+  /cultural-frameworks/{id}:
+    get:
+      operationId: getCulturalFramework
+      tags: [cultural-frameworks]
+      summary: Get a cultural framework by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Framework
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CulturalFramework"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateCulturalFramework
+      tags: [cultural-frameworks]
+      summary: Update a cultural framework
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CulturalFrameworkUpdate"
+      responses:
+        "200":
+          description: Updated framework
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CulturalFramework"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteCulturalFramework
+      tags: [cultural-frameworks]
+      summary: Delete a cultural framework
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /integrations:
+    get:
+      operationId: listIntegrations
+      tags: [integrations]
+      summary: List all integrations
+      responses:
+        "200":
+          description: List of integrations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Integration"
+    post:
+      operationId: createIntegration
+      tags: [integrations]
+      summary: Add an integration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntegrationInput"
+      responses:
+        "201":
+          description: Created integration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+
+  /integrations/{id}:
+    get:
+      operationId: getIntegration
+      tags: [integrations]
+      summary: Get an integration by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Integration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateIntegration
+      tags: [integrations]
+      summary: Update an integration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntegrationUpdate"
+      responses:
+        "200":
+          description: Updated integration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteIntegration
+      tags: [integrations]
+      summary: Delete an integration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /brainstorm:
+    get:
+      operationId: listBrainstormItems
+      tags: [brainstorm]
+      summary: List all brainstorm items
+      responses:
+        "200":
+          description: List of brainstorm items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BrainstormItem"
+    post:
+      operationId: createBrainstormItem
+      tags: [brainstorm]
+      summary: Add a brainstorm item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BrainstormItemInput"
+      responses:
+        "201":
+          description: Created brainstorm item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BrainstormItem"
+
+  /brainstorm/{id}:
+    get:
+      operationId: getBrainstormItem
+      tags: [brainstorm]
+      summary: Get a brainstorm item by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Brainstorm item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BrainstormItem"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateBrainstormItem
+      tags: [brainstorm]
+      summary: Update a brainstorm item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BrainstormItemUpdate"
+      responses:
+        "200":
+          description: Updated item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BrainstormItem"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteBrainstormItem
+      tags: [brainstorm]
+      summary: Delete a brainstorm item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /ecosystem:
+    get:
+      operationId: listEcosystemResources
+      tags: [ecosystem]
+      summary: List all ecosystem resources
+      responses:
+        "200":
+          description: List of resources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EcosystemResource"
+    post:
+      operationId: createEcosystemResource
+      tags: [ecosystem]
+      summary: Add an ecosystem resource
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EcosystemResourceInput"
+      responses:
+        "201":
+          description: Created resource
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EcosystemResource"
+
+  /ecosystem/{id}:
+    get:
+      operationId: getEcosystemResource
+      tags: [ecosystem]
+      summary: Get an ecosystem resource by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ecosystem resource
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EcosystemResource"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateEcosystemResource
+      tags: [ecosystem]
+      summary: Update an ecosystem resource
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EcosystemResourceUpdate"
+      responses:
+        "200":
+          description: Updated resource
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EcosystemResource"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteEcosystemResource
+      tags: [ecosystem]
+      summary: Delete an ecosystem resource
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /recommendations:
+    get:
+      operationId: listRecommendations
+      tags: [recommendations]
+      summary: List all recommendations
+      responses:
+        "200":
+          description: List of recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recommendation"
+    post:
+      operationId: createRecommendation
+      tags: [recommendations]
+      summary: Manually add a recommendation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecommendationInput"
+      responses:
+        "201":
+          description: Created recommendation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Recommendation"
+
+  /recommendations/{id}:
+    get:
+      operationId: getRecommendation
+      tags: [recommendations]
+      summary: Get a recommendation by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Recommendation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Recommendation"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateRecommendation
+      tags: [recommendations]
+      summary: Update recommendation status or notes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecommendationUpdate"
+      responses:
+        "200":
+          description: Updated recommendation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Recommendation"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteRecommendation
+      tags: [recommendations]
+      summary: Delete a recommendation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /design:
+    get:
+      operationId: getDesignProfile
+      tags: [design]
+      summary: Get current design profile
+      responses:
+        "200":
+          description: Design profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DesignProfile"
+        "404":
+          description: Not yet generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /inventory:
+    get:
+      operationId: getInventory
+      tags: [inventory]
+      summary: Get full inventory summary
+      responses:
+        "200":
+          description: Inventory summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventorySummary"
+
+  /analyze:
+    post:
+      operationId: runAnalysis
+      tags: [analyze]
+      summary: Run the full algorithmic analysis
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    Identity:
+      type: object
+      required: [id, name, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: ["string", "null"]
+        sector:
+          type: ["string", "null"]
+        region:
+          type: ["string", "null"]
+        goals:
+          type: array
+          items:
+            type: string
+        strengths:
+          type: array
+          items:
+            type: string
+        interests:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    IdentityInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        role:
+          type: ["string", "null"]
+        sector:
+          type: ["string", "null"]
+        region:
+          type: ["string", "null"]
+        goals:
+          type: array
+          items:
+            type: string
+        strengths:
+          type: array
+          items:
+            type: string
+        interests:
+          type: array
+          items:
+            type: string
+
+    CulturalFramework:
+      type: object
+      required: [id, name, type, tags, weight, createdAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [regional, industry, community, creative, mindset, global]
+        tags:
+          type: array
+          items:
+            type: string
+        description:
+          type: ["string", "null"]
+        weight:
+          type: number
+        createdAt:
+          type: string
+
+    CulturalFrameworkInput:
+      type: object
+      required: [name, type, tags]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum: [regional, industry, community, creative, mindset, global]
+        tags:
+          type: array
+          items:
+            type: string
+        description:
+          type: ["string", "null"]
+        weight:
+          type: number
+          default: 1.0
+
+    CulturalFrameworkUpdate:
+      type: object
+      properties:
+        name:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+        tags:
+          type: ["array", "null"]
+          items:
+            type: string
+        description:
+          type: ["string", "null"]
+        weight:
+          type: ["number", "null"]
+
+    Integration:
+      type: object
+      required: [id, name, type, url, status, createdAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [url, rss, api, database]
+        url:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive, error]
+        lastSynced:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    IntegrationInput:
+      type: object
+      required: [name, type, url]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum: [url, rss, api, database]
+        url:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        notes:
+          type: ["string", "null"]
+
+    IntegrationUpdate:
+      type: object
+      properties:
+        name:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+        url:
+          type: ["string", "null"]
+        status:
+          type: ["string", "null"]
+        tags:
+          type: ["array", "null"]
+          items:
+            type: string
+        notes:
+          type: ["string", "null"]
+
+    BrainstormItem:
+      type: object
+      required: [id, title, type, tags, createdAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        type:
+          type: string
+          enum: [pdf, doc, image, video, audio, text, url, note]
+        content:
+          type: ["string", "null"]
+        filePath:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        notes:
+          type: ["string", "null"]
+        dimensions:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+
+    BrainstormItemInput:
+      type: object
+      required: [title, type]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum: [pdf, doc, image, video, audio, text, url, note]
+        content:
+          type: ["string", "null"]
+        filePath:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        notes:
+          type: ["string", "null"]
+        dimensions:
+          type: array
+          items:
+            type: string
+
+    BrainstormItemUpdate:
+      type: object
+      properties:
+        title:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+        content:
+          type: ["string", "null"]
+        filePath:
+          type: ["string", "null"]
+        tags:
+          type: ["array", "null"]
+          items:
+            type: string
+        notes:
+          type: ["string", "null"]
+        dimensions:
+          type: ["array", "null"]
+          items:
+            type: string
+
+    EcosystemResource:
+      type: object
+      required: [id, name, type, tags, sector, createdAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [funding, partner, venue, service, tool, network, event, organization]
+        description:
+          type: ["string", "null"]
+        url:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        sector:
+          type: array
+          items:
+            type: string
+        region:
+          type: ["string", "null"]
+        relevanceScore:
+          type: number
+        createdAt:
+          type: string
+
+    EcosystemResourceInput:
+      type: object
+      required: [name, type]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum: [funding, partner, venue, service, tool, network, event, organization]
+        description:
+          type: ["string", "null"]
+        url:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        sector:
+          type: array
+          items:
+            type: string
+        region:
+          type: ["string", "null"]
+
+    EcosystemResourceUpdate:
+      type: object
+      properties:
+        name:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        url:
+          type: ["string", "null"]
+        tags:
+          type: ["array", "null"]
+          items:
+            type: string
+        sector:
+          type: ["array", "null"]
+          items:
+            type: string
+        region:
+          type: ["string", "null"]
+
+    Recommendation:
+      type: object
+      required: [id, title, category, priority, rationale, actions, relatedResources, status, score, source, createdAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        category:
+          type: string
+          enum: [business, community, cultural, regional, creative]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        rationale:
+          type: string
+        actions:
+          type: array
+          items:
+            type: string
+        relatedResources:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [pending, in-progress, completed, dismissed]
+        score:
+          type: number
+        source:
+          type: string
+          enum: [algorithmic, manual]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    RecommendationInput:
+      type: object
+      required: [title, category, priority, rationale]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        category:
+          type: string
+          enum: [business, community, cultural, regional, creative]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        rationale:
+          type: string
+        actions:
+          type: array
+          items:
+            type: string
+        relatedResources:
+          type: array
+          items:
+            type: string
+        notes:
+          type: ["string", "null"]
+
+    RecommendationUpdate:
+      type: object
+      properties:
+        status:
+          type: ["string", "null"]
+        priority:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+
+    DesignFont:
+      type: object
+      required: [name, category, rationale]
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+          enum: [serif, sans-serif, display, monospace, handwritten]
+        rationale:
+          type: string
+
+    DesignColor:
+      type: object
+      required: [hex, name, role]
+      properties:
+        hex:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+          enum: [primary, secondary, accent, neutral, background]
+
+    DesignProfile:
+      type: object
+      required: [fonts, colorPalette, layoutStyle, aestheticTags, inspirationSources, updatedAt]
+      properties:
+        fonts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DesignFont"
+        colorPalette:
+          type: array
+          items:
+            $ref: "#/components/schemas/DesignColor"
+        layoutStyle:
+          type: string
+        aestheticTags:
+          type: array
+          items:
+            type: string
+        inspirationSources:
+          type: array
+          items:
+            type: string
+        rationale:
+          type: ["string", "null"]
+        updatedAt:
+          type: string
+
+    DimensionScore:
+      type: object
+      required: [dimension, score, normalizedScore, contributingTags, level]
+      properties:
+        dimension:
+          type: string
+          enum: [business, community, cultural, regional, creative]
+        score:
+          type: number
+        normalizedScore:
+          type: number
+        contributingTags:
+          type: array
+          items:
+            type: string
+        level:
+          type: string
+          enum: [strong, moderate, weak, absent]
+
+    AnalysisResult:
+      type: object
+      required: [scores, gaps, strengths, recommendations, designProfile, summary, analyzedAt]
+      properties:
+        scores:
+          type: array
+          items:
+            $ref: "#/components/schemas/DimensionScore"
+        gaps:
+          type: array
+          items:
+            type: string
+        strengths:
+          type: array
+          items:
+            type: string
+        recommendations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Recommendation"
+        designProfile:
+          $ref: "#/components/schemas/DesignProfile"
+        summary:
+          type: string
+        analyzedAt:
+          type: string
+
+    InventorySummary:
+      type: object
+      required: [hasIdentity, culturalFrameworkCount, integrationCount, brainstormCount, ecosystemCount, recommendationCount, totalItems]
+      properties:
+        hasIdentity:
+          type: boolean
+        culturalFrameworkCount:
+          type: integer
+        integrationCount:
+          type: integer
+        brainstormCount:
+          type: integer
+        ecosystemCount:
+          type: integer
+        recommendationCount:
+          type: integer
+        lastAnalyzed:
+          type: ["string", "null"]
+        totalItems:
+          type: integer
+        designProfileExists:
+          type: boolean

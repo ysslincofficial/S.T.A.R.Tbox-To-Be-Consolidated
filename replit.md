@@ -1,6 +1,6 @@
-# [Project name]
+# Analysis Platform
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+An algorithmic analysis engine that connects business, cultural, community, regional, and creative information to produce actionable recommendations.
 
 ## Run & Operate
 
@@ -8,38 +8,65 @@ _Replace the heading above with the project's name, and this line with one sente
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
 - API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
+- Storage: Local JSON filesystem (`local-data/` directory — no external database)
+- Validation: Zod (`zod/v4`)
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — API contract (source of truth)
+- `artifacts/api-server/src/lib/storage.ts` — JSON file read/write layer
+- `artifacts/api-server/src/lib/algorithm/` — scoring engine, recommender, design profiler
+- `artifacts/api-server/src/routes/` — one file per module
+- `local-data/` — runtime JSON storage (gitignored, created on first write)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **No external database**: All data persisted as JSON files in `local-data/` on the local filesystem. Simple, portable, no provisioning needed.
+- **No AI in Phase 1**: Algorithm is purely rule-based scoring and template-driven recommendations. Mistral AI integration is planned for Phase 2.
+- **OpenAPI-first**: Spec defines the contract; codegen produces Zod schemas and React Query hooks. Server uses Zod for validation.
+- **5 analysis dimensions**: business, community, cultural, regional, creative. Every piece of user input contributes weighted scores to these dimensions.
+- **Algorithm flow**: load inputs → score dimensions → gap analysis → resource matching → generate recommendations → generate design profile → write results.
 
-## Product
+## Product — 8 Modules
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+| Module | Endpoint | Purpose |
+|---|---|---|
+| Identity | `PUT /api/identity` | User profile: name, role, sector, region, goals, strengths, interests |
+| Cultural Frameworks | `CRUD /api/cultural-frameworks` | International/mindset lenses: regional, industry, community, creative, mindset, global |
+| Integrations | `CRUD /api/integrations` | External sources: URL, RSS feed, API, database |
+| Brainstorm | `CRUD /api/brainstorm` | Input items: PDF, doc, image, video, audio, text, URL, note |
+| Ecosystem | `CRUD /api/ecosystem` | Resources: funding, partner, venue, service, tool, network, event, organization |
+| Recommendations | `CRUD /api/recommendations` | Algorithmic + manual structured action plans |
+| Design | `GET /api/design` | Font/color/layout profile derived from analysis |
+| Inventory | `GET /api/inventory` | Summary count of all stored data |
+| Analyze | `POST /api/analyze` | Run the full algorithm, returns scores + recommendations + design profile |
+
+## Algorithm Logic
+
+**Scoring**: Each input item (identity, frameworks, brainstorm, integrations) contributes points to dimensions via keyword matching, type-to-dimension mapping, and sector-specific boosts.
+
+**Gap analysis**: Dimensions scoring below 33% normalized are flagged as gaps; above 66% are strengths.
+
+**Recommendation generation**: For each gap/weak dimension, templated recommendations are generated with specific action steps and matched ecosystem resources.
+
+**Design profiling**: Sector-specific palettes, font pairings, and aesthetic tags are derived from scores + cultural frameworks + regional context.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- No visual layer until internal logic is fully established
+- No OpenAI — Mistral AI planned for Phase 2
+- No external database — local filesystem storage only
+- No cloud dependencies in Phase 1
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- `local-data/` is created automatically on first write — do not commit it
+- Run `POST /api/analyze` to trigger scoring; it overwrites algorithmic recommendations but preserves manual ones
+- The `GET /api/design` endpoint returns 404 until `/api/analyze` has been run at least once

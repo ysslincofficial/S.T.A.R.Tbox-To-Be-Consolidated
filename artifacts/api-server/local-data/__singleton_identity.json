@@ -1,23 +1,24 @@
 {
   "id": "1779922683407-phh8o2g",
-  "name": "Community-focused Project Profile",
-  "role": "Community Organizer",
-  "sector": "community",
+  "name": "Arts-focused Project Profile",
+  "role": "Arts Practitioner",
+  "sector": "arts",
   "region": "Chicago, USA",
   "goals": [],
   "strengths": [
-    "written communication"
+    "written communication",
+    "external data integration"
   ],
   "interests": [
     "community",
-    "creative",
-    "regional",
-    "visual",
-    "music",
-    "local",
-    "festival",
-    "chicago"
+    "creative capital",
+    "artistic freedom",
+    "prize artists",
+    "capital awardees",
+    "innovative works",
+    "capital foundation",
+    "individual artists"
   ],
   "createdAt": "2026-05-27T22:58:03.407Z",
-  "updatedAt": "2026-05-27T23:10:08.746Z"
+  "updatedAt": "2026-05-27T23:20:09.394Z"
 }

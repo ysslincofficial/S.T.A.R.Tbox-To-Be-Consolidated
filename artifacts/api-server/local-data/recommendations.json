@@ -1,7 +1,7 @@
 [
   {
-    "id": "1779923408748-0hi6fyd",
-    "title": "Develop a revenue strategy for community",
+    "id": "1779924009396-cvq3026",
+    "title": "Develop a revenue strategy for arts",
     "category": "business",
     "priority": "high",
     "rationale": "Business dimension is underrepresented. A clear revenue model or value exchange framework will strengthen long-term sustainability.",
@@ -17,31 +17,49 @@
       "Small Business Development Center"
     ],
     "status": "pending",
-    "score": 93,
+    "score": 84,
     "source": "algorithmic",
     "notes": null,
-    "createdAt": "2026-05-27T23:10:08.748Z"
+    "createdAt": "2026-05-27T23:20:09.396Z"
   },
   {
-    "id": "1779923408748-3fer95z",
-    "title": "Launch a creative programming or events initiative",
-    "category": "creative",
+    "id": "1779924009396-4wyjukx",
+    "title": "Develop a partnership and coalition-building plan",
+    "category": "community",
     "priority": "low",
-    "rationale": "Creative is present but has room for growth. Creative programming builds visibility, community engagement, and cultural credibility.",
+    "rationale": "Community is present but has room for growth. Formal partnerships increase reach, credibility, and resource access in your target community.",
     "actions": [
-      "Brainstorm 3-5 creative event or programming concepts",
-      "Identify venues and partners for creative events",
-      "Develop a content calendar for creative outputs",
-      "Set metrics for creative engagement (attendance, shares, etc.)"
+      "List 3-5 organizations whose mission aligns with yours",
+      "Draft a brief mutual-benefit partnership pitch",
+      "Set up initial conversations within the next 30 days",
+      "Define clear roles and expectations for each partnership"
     ],
     "relatedResources": [
-      "National Endowment for the Arts",
-      "Small Business Development Center"
+      "National Endowment for the Arts"
     ],
     "status": "pending",
-    "score": 27,
+    "score": 30,
     "source": "algorithmic",
     "notes": null,
-    "createdAt": "2026-05-27T23:10:08.748Z"
+    "createdAt": "2026-05-27T23:20:09.396Z"
+  },
+  {
+    "id": "1779924009396-od86u0z",
+    "title": "Develop a place-based impact strategy",
+    "category": "regional",
+    "priority": "low",
+    "rationale": "Regional is present but has room for growth. Place-based strategies anchor your work in specific community realities and increase measurability.",
+    "actions": [
+      "Define your geographic scope clearly (neighborhood, city, region)",
+      "Gather demographic and economic data for your area",
+      "Identify 3 hyper-local partners or champions",
+      "Design outcomes that are measurable at the regional level"
+    ],
+    "relatedResources": [],
+    "status": "pending",
+    "score": 28,
+    "source": "algorithmic",
+    "notes": null,
+    "createdAt": "2026-05-27T23:20:09.396Z"
   }
 ]

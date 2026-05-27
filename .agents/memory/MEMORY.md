@@ -1,0 +1,1 @@
+- [Integration sync tag extraction](sync-tag-extraction.md) — never overwrite tags on failed sync; normalise phrases before tagging; filter same-word bigrams

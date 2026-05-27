@@ -2,96 +2,98 @@
   "scores": [
     {
       "dimension": "business",
-      "score": 2,
-      "normalizedScore": 0.07,
-      "contributingTags": [],
+      "score": 10,
+      "normalizedScore": 0.16,
+      "contributingTags": [
+        "url",
+        "Creative Capital Foundation"
+      ],
       "level": "weak"
     },
     {
       "dimension": "community",
-      "score": 28,
-      "normalizedScore": 1,
+      "score": 32.5,
+      "normalizedScore": 0.5,
       "contributingTags": [
         "written communication",
+        "external data integration",
         "community",
-        "creative",
-        "regional",
-        "visual",
-        "music",
-        "local",
-        "festival",
-        "chicago",
-        "Urban Arts Movement"
+        "creative capital",
+        "artistic freedom",
+        "prize artists",
+        "capital awardees",
+        "innovative works",
+        "capital foundation",
+        "individual artists"
       ],
-      "level": "strong"
+      "level": "moderate"
     },
     {
       "dimension": "cultural",
-      "score": 21.3,
-      "normalizedScore": 0.76,
+      "score": 59.8,
+      "normalizedScore": 0.93,
       "contributingTags": [
         "written communication",
+        "external data integration",
         "community",
-        "creative",
-        "regional",
-        "visual",
-        "music",
-        "local",
-        "festival",
-        "chicago",
-        "Urban Arts Movement"
+        "creative capital",
+        "artistic freedom",
+        "prize artists",
+        "capital awardees",
+        "innovative works",
+        "capital foundation",
+        "individual artists"
       ],
       "level": "strong"
     },
     {
       "dimension": "regional",
-      "score": 24.1,
-      "normalizedScore": 0.86,
+      "score": 34.1,
+      "normalizedScore": 0.53,
       "contributingTags": [
         "written communication",
+        "external data integration",
         "community",
-        "creative",
-        "regional",
-        "visual",
-        "music",
-        "local",
-        "festival",
-        "chicago",
-        "Chicago, USA"
+        "creative capital",
+        "artistic freedom",
+        "prize artists",
+        "capital awardees",
+        "innovative works",
+        "capital foundation",
+        "individual artists"
       ],
-      "level": "strong"
+      "level": "moderate"
     },
     {
       "dimension": "creative",
-      "score": 15.5,
-      "normalizedScore": 0.55,
+      "score": 64.5,
+      "normalizedScore": 1,
       "contributingTags": [
         "written communication",
+        "external data integration",
         "community",
-        "creative",
-        "regional",
-        "visual",
-        "music",
-        "local",
-        "festival",
-        "chicago",
-        "urban"
+        "creative capital",
+        "artistic freedom",
+        "prize artists",
+        "capital awardees",
+        "innovative works",
+        "capital foundation",
+        "individual artists"
       ],
-      "level": "moderate"
+      "level": "strong"
     }
   ],
   "gaps": [
     "business"
   ],
   "strengths": [
-    "community",
     "cultural",
-    "regional"
+    "creative"
   ],
   "recommendations": [
     {
-      "id": "1779923408748-0hi6fyd",
-      "title": "Develop a revenue strategy for community",
+      "id": "1779924009396-cvq3026",
+      "title": "Develop a revenue strategy for arts",
       "category": "business",
       "priority": "high",
       "rationale": "Business dimension is underrepresented. A clear revenue model or value exchange framework will strengthen long-term sustainability.",
@@ -107,97 +109,117 @@
         "Small Business Development Center"
       ],
       "status": "pending",
-      "score": 93,
+      "score": 84,
       "source": "algorithmic",
       "notes": null,
-      "createdAt": "2026-05-27T23:10:08.748Z"
+      "createdAt": "2026-05-27T23:20:09.396Z"
     },
     {
-      "id": "1779923408748-3fer95z",
-      "title": "Launch a creative programming or events initiative",
-      "category": "creative",
+      "id": "1779924009396-4wyjukx",
+      "title": "Develop a partnership and coalition-building plan",
+      "category": "community",
       "priority": "low",
-      "rationale": "Creative is present but has room for growth. Creative programming builds visibility, community engagement, and cultural credibility.",
+      "rationale": "Community is present but has room for growth. Formal partnerships increase reach, credibility, and resource access in your target community.",
       "actions": [
-        "Brainstorm 3-5 creative event or programming concepts",
-        "Identify venues and partners for creative events",
-        "Develop a content calendar for creative outputs",
-        "Set metrics for creative engagement (attendance, shares, etc.)"
+        "List 3-5 organizations whose mission aligns with yours",
+        "Draft a brief mutual-benefit partnership pitch",
+        "Set up initial conversations within the next 30 days",
+        "Define clear roles and expectations for each partnership"
       ],
       "relatedResources": [
-        "National Endowment for the Arts",
-        "Small Business Development Center"
+        "National Endowment for the Arts"
       ],
       "status": "pending",
-      "score": 27,
+      "score": 30,
       "source": "algorithmic",
       "notes": null,
-      "createdAt": "2026-05-27T23:10:08.748Z"
+      "createdAt": "2026-05-27T23:20:09.396Z"
+    },
+    {
+      "id": "1779924009396-od86u0z",
+      "title": "Develop a place-based impact strategy",
+      "category": "regional",
+      "priority": "low",
+      "rationale": "Regional is present but has room for growth. Place-based strategies anchor your work in specific community realities and increase measurability.",
+      "actions": [
+        "Define your geographic scope clearly (neighborhood, city, region)",
+        "Gather demographic and economic data for your area",
+        "Identify 3 hyper-local partners or champions",
+        "Design outcomes that are measurable at the regional level"
+      ],
+      "relatedResources": [],
+      "status": "pending",
+      "score": 28,
+      "source": "algorithmic",
+      "notes": null,
+      "createdAt": "2026-05-27T23:20:09.396Z"
     }
   ],
   "designProfile": {
     "fonts": [
       {
-        "name": "Inter",
-        "category": "sans-serif",
-        "rationale": "Highly legible and versatile across all screen sizes"
+        "name": "Playfair Display",
+        "category": "serif",
+        "rationale": "Authoritative and artistic — bridges editorial and fine art"
       },
       {
-        "name": "Fraunces",
-        "category": "serif",
-        "rationale": "Distinctive serif that adds personality to headings"
+        "name": "DM Sans",
+        "category": "sans-serif",
+        "rationale": "Clean companion for body text, balances the expressive serif"
       }
     ],
     "colorPalette": [
       {
-        "hex": "#1E293B",
-        "name": "Slate Dark",
+        "hex": "#1A1A2E",
+        "name": "Deep Indigo",
         "role": "primary"
       },
       {
-        "hex": "#7B2FBE",
-        "name": "Creative Violet",
+        "hex": "#E94560",
+        "name": "Vivid Rose",
         "role": "accent"
       },
       {
-        "hex": "#F8FAFC",
+        "hex": "#F5F5F5",
         "name": "Off White",
         "role": "background"
       },
       {
-        "hex": "#475569",
-        "name": "Slate Medium",
+        "hex": "#4A4A6A",
+        "name": "Slate Purple",
         "role": "secondary"
       },
       {
-        "hex": "#E2E8F0",
-        "name": "Light Slate",
+        "hex": "#D4D4D4",
+        "name": "Light Gray",
         "role": "neutral"
       }
     ],
-    "layoutStyle": "flexible-modular",
+    "layoutStyle": "expressive-editorial",
     "aestheticTags": [
-      "clean",
-      "versatile",
-      "professional",
-      "structured",
+      "bold",
+      "expressive",
+      "gallery-inspired",
+      "high-contrast",
       "community-forward",
       "cultural-forward",
       "regional-forward",
       "creative-forward",
       "urban",
       "grassroots",
-      "arts"
+      "arts",
+      "visually-rich"
     ],
     "inspirationSources": [
-      "Modern editorial design",
-      "Modular systems",
-      "Information architecture",
-      "Cultural frameworks: Urban Arts Movement, Contemporary Arts Ecosystem, Cultural Community Practice, Global Arts Identity"
+      "Contemporary gallery spaces",
+      "Independent art publications",
+      "Street art culture",
+      "Cultural frameworks: Urban Arts Movement, Contemporary Arts Ecosystem, Cultural Community Practice, Global Arts Identity",
+      "Creative industry visual references"
     ],
-    "rationale": "A versatile foundation palette — refine by adding sector, cultural frameworks, and regional context.",
-    "updatedAt": "2026-05-27T23:10:08.749Z"
+    "rationale": "Arts sector identity calls for a gallery-inspired palette with strong contrast and expressive typography.",
+    "updatedAt": "2026-05-27T23:20:09.397Z"
   },
-  "summary": "Analysis based on 7 inputs across 5 dimensions. Strong coverage in: community, cultural, regional. Key gaps identified in: business — these are the highest-priority areas for development. 2 ecosystem resource(s) available to support recommendations.",
-  "analyzedAt": "2026-05-27T23:10:08.749Z"
+  "summary": "Analysis based on 14 inputs across 5 dimensions. Strong coverage in: cultural, creative. Key gaps identified in: business — these are the highest-priority areas for development. 2 ecosystem resource(s) available to support recommendations.",
+  "analyzedAt": "2026-05-27T23:20:09.397Z"
 }

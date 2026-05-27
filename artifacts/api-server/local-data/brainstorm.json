@@ -40,5 +40,124 @@
       "regional"
     ],
     "createdAt": "2026-05-27T23:10:08.743Z"
+  },
+  {
+    "id": "1779924648266-yjh1x0s",
+    "title": "Community arts funding research",
+    "type": "note",
+    "content": "Found this great resource at https://creative-capital.org for #artists in #chicago. Also checking out community development finance at https://cdfifund.gov",
+    "filePath": null,
+    "tags": [
+      "research",
+      "artists",
+      "chicago",
+      "arts & culture",
+      "community",
+      "technology",
+      "design & creative",
+      "real estate",
+      "finance",
+      "awardee events",
+      "grounded",
+      "creative capital",
+      "capital awardees",
+      "innovative works",
+      "state prize",
+      "artistic freedom",
+      "individual artists",
+      "visionary artists",
+      "artists innovative",
+      "explore state",
+      "prize artists",
+      "explore creative",
+      "capital mahler",
+      "mahler lewitt",
+      "lewitt studios",
+      "studios international",
+      "international residency",
+      "report years",
+      "years impact",
+      "impact creative",
+      "capital anniversary"
+    ],
+    "notes": null,
+    "dimensions": [],
+    "enrichment": {
+      "extractedTags": [
+        "artists",
+        "chicago",
+        "arts & culture",
+        "community",
+        "technology",
+        "design & creative",
+        "real estate",
+        "finance",
+        "awardee events",
+        "grounded",
+        "creative capital",
+        "capital awardees",
+        "innovative works",
+        "state prize",
+        "artistic freedom",
+        "individual artists",
+        "visionary artists",
+        "artists innovative",
+        "explore state",
+        "prize artists",
+        "explore creative",
+        "capital mahler",
+        "mahler lewitt",
+        "lewitt studios",
+        "studios international",
+        "international residency",
+        "report years",
+        "years impact",
+        "impact creative",
+        "capital anniversary"
+      ],
+      "entities": {
+        "people": [],
+        "organizations": [
+          "LACMA",
+          "CA",
+          "CAAM",
+          "AZ",
+          "CT",
+          "Creative Capital foundation",
+          "a nonprofit organization",
+          "LeWitt studios",
+          "Yale university",
+          "California African American museum",
+          "Phoenix Art museum",
+          "Yale University Art gallery",
+          "open call grant program"
+        ],
+        "places": [
+          "chicago",
+          "los angeles",
+          "phoenix",
+          "washington",
+          "rome",
+          "italy",
+          "california"
+        ],
+        "hashtags": [
+          "artists",
+          "chicago"
+        ],
+        "mentions": [],
+        "urls": [
+          "https://creative-capital.org",
+          "https://cdfifund.gov"
+        ]
+      },
+      "detectedUrls": [
+        "https://creative-capital.org",
+        "https://cdfifund.gov"
+      ],
+      "fetchedUrl": "https://creative-capital.org",
+      "enrichedAt": "2026-05-27T23:30:48.711Z"
+    },
+    "createdAt": "2026-05-27T23:30:48.265Z"
   }
 ]

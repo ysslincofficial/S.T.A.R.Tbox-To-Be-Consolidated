@@ -1,9 +1,93 @@
 import { Router, type IRouter } from "express";
 import { readCollection, writeCollection, generateId } from "../lib/storage";
 import { runAnalysis } from "../lib/algorithm";
-import type { BrainstormItem } from "../lib/algorithm/types";
+import { syncIntegration } from "../lib/sync";
+import { extractEntities } from "../lib/sync/entity-extractor";
+import { extractTags, extractTopics } from "../lib/sync/tag-extractor";
+import type { BrainstormItem, BrainstormEnrichment } from "../lib/algorithm/types";
 
 const router: IRouter = Router();
+
+const URL_PATTERN = /https?:\/\/[^\s<>"']+/g;
+const HASHTAG_PATTERN = /#([a-zA-Z][a-zA-Z0-9_]{1,30})/g;
+
+/**
+ * Enrich a brainstorm item by:
+ * - Detecting and fetching URLs found in content or notes
+ * - Extracting hashtags from all text fields
+ * - Running entity extraction on all text
+ * - Merging extracted tags into the item
+ */
+async function enrichBrainstormItem(
+  item: BrainstormItem,
+): Promise<BrainstormItem> {
+  const combinedText = [item.title, item.content ?? "", item.notes ?? ""].join(" ");
+
+  // Detect URLs — from content/notes if url type, or any embedded URLs
+  const detectedUrls = [...new Set(
+    [...combinedText.matchAll(URL_PATTERN)].map((m) => m[0].replace(/[.,;:)]+$/, "")),
+  )];
+
+  // Extract hashtags as tags
+  const hashtagTags = [...combinedText.matchAll(HASHTAG_PATTERN)]
+    .map((m) => m[1].toLowerCase());
+
+  // Topics from title + content
+  const topics = extractTopics(combinedText);
+
+  // Named entities from all text
+  const entities = extractEntities(combinedText.slice(0, 4000));
+
+  let fetchedUrl: string | null = null;
+  let urlTags: string[] = [];
+
+  // If this is a url-type item or we found an embedded URL, fetch the first one
+  const urlToFetch =
+    item.type === "url"
+      ? (item.content?.match(URL_PATTERN)?.[0] ?? detectedUrls[0] ?? null)
+      : detectedUrls[0] ?? null;
+
+  if (urlToFetch) {
+    try {
+      const syncResult = await syncIntegration("url", urlToFetch, item.title);
+      if (syncResult.success && syncResult.tags.length > 0) {
+        urlTags = syncResult.tags;
+        fetchedUrl = urlToFetch;
+        // Merge entities from URL fetch
+        for (const place of syncResult.entities.places) {
+          if (!entities.places.includes(place)) entities.places.push(place);
+        }
+        for (const org of syncResult.entities.organizations) {
+          if (!entities.organizations.includes(org)) entities.organizations.push(org);
+        }
+      }
+    } catch {
+      // Non-fatal — enrichment is best-effort
+    }
+  }
+
+  // Plain-text keyword extraction from the content itself
+  const contentTags = item.content
+    ? extractTags(item.content, 10)
+    : [];
+
+  const allExtracted = [
+    ...new Set([...hashtagTags, ...topics, ...urlTags, ...contentTags]),
+  ].slice(0, 30);
+
+  const enrichment: BrainstormEnrichment = {
+    extractedTags: allExtracted,
+    entities,
+    detectedUrls,
+    fetchedUrl,
+    enrichedAt: new Date().toISOString(),
+  };
+
+  // Merge extracted tags into the item's own tag list (non-destructive)
+  const mergedTags = [...new Set([...item.tags, ...allExtracted])].slice(0, 40);
+
+  return { ...item, tags: mergedTags, enrichment };
+}
 
 router.get("/brainstorm", async (_req, res): Promise<void> => {
   const items = readCollection<BrainstormItem>("brainstorm");
@@ -22,7 +106,6 @@ router.post("/brainstorm", async (req, res): Promise<void> => {
     return;
   }
 
-  const items = readCollection<BrainstormItem>("brainstorm");
   const now = new Date().toISOString();
   const item: BrainstormItem = {
     id: generateId(),
@@ -33,15 +116,34 @@ router.post("/brainstorm", async (req, res): Promise<void> => {
     tags: Array.isArray(body.tags) ? (body.tags as string[]) : [],
     notes: typeof body.notes === "string" ? body.notes : null,
     dimensions: Array.isArray(body.dimensions) ? (body.dimensions as string[]) : [],
+    enrichment: null,
     createdAt: now,
   };
 
-  items.push(item);
+  req.log.info({ id: item.id, type: item.type }, "Brainstorm item created — enriching");
+
+  // Enrich before saving
+  const enriched = await enrichBrainstormItem(item);
+
+  const items = readCollection<BrainstormItem>("brainstorm");
+  items.push(enriched);
   writeCollection("brainstorm", items);
-  req.log.info({ id: item.id }, "Brainstorm item created — triggering analysis");
+
+  req.log.info(
+    {
+      id: enriched.id,
+      tagCount: enriched.tags.length,
+      urlFetched: enriched.enrichment?.fetchedUrl !== null,
+      entityCount:
+        (enriched.enrichment?.entities.people.length ?? 0) +
+        (enriched.enrichment?.entities.organizations.length ?? 0) +
+        (enriched.enrichment?.entities.places.length ?? 0),
+    },
+    "Brainstorm item enriched — triggering analysis",
+  );
 
   const analysis = runAnalysis();
-  res.status(201).json({ item, analysis });
+  res.status(201).json({ item: enriched, analysis });
 });
 
 router.get("/brainstorm/:id", async (req, res): Promise<void> => {
@@ -93,12 +195,24 @@ router.patch("/brainstorm/:id", async (req, res): Promise<void> => {
       : existing.dimensions,
   };
 
-  items[idx] = updated;
+  // Re-enrich if content, notes, or type changed
+  const contentChanged =
+    updated.content !== existing.content ||
+    updated.notes !== existing.notes ||
+    updated.type !== existing.type;
+
+  let final = updated;
+  if (contentChanged) {
+    req.log.info({ id }, "Content changed — re-enriching brainstorm item");
+    final = await enrichBrainstormItem(updated);
+  }
+
+  items[idx] = final;
   writeCollection("brainstorm", items);
   req.log.info({ id }, "Brainstorm item updated — triggering analysis");
 
   const analysis = runAnalysis();
-  res.json({ item: updated, analysis });
+  res.json({ item: final, analysis });
 });
 
 router.delete("/brainstorm/:id", async (req, res): Promise<void> => {
@@ -112,9 +226,40 @@ router.delete("/brainstorm/:id", async (req, res): Promise<void> => {
   items.splice(idx, 1);
   writeCollection("brainstorm", items);
   req.log.info({ id }, "Brainstorm item deleted — triggering analysis");
-
   runAnalysis();
   res.sendStatus(204);
+});
+
+/**
+ * POST /api/brainstorm/:id/enrich
+ * Manually trigger re-enrichment on an existing item (re-fetches URLs,
+ * re-extracts entities and tags from current content).
+ */
+router.post("/brainstorm/:id/enrich", async (req, res): Promise<void> => {
+  const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const items = readCollection<BrainstormItem>("brainstorm");
+  const idx = items.findIndex((i) => i.id === id);
+  if (idx < 0) {
+    res.status(404).json({ error: "Brainstorm item not found" });
+    return;
+  }
+
+  req.log.info({ id }, "Manual enrichment triggered");
+  const enriched = await enrichBrainstormItem(items[idx]);
+  items[idx] = enriched;
+  writeCollection("brainstorm", items);
+
+  req.log.info(
+    {
+      id,
+      tagCount: enriched.tags.length,
+      urlFetched: enriched.enrichment?.fetchedUrl !== null,
+    },
+    "Re-enrichment complete — triggering analysis",
+  );
+
+  const analysis = runAnalysis();
+  res.json({ item: enriched, analysis });
 });
 
 export default router;

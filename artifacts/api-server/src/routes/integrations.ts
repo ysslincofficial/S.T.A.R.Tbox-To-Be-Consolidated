@@ -2,9 +2,34 @@ import { Router, type IRouter } from "express";
 import { readCollection, writeCollection, generateId } from "../lib/storage";
 import { runAnalysis } from "../lib/algorithm";
 import { syncIntegration } from "../lib/sync";
-import type { Integration } from "../lib/algorithm/types";
+import type { Integration, IntegrationEnrichment } from "../lib/algorithm/types";
 
 const router: IRouter = Router();
+
+const VALID_TYPES = [
+  "url", "rss", "api", "database",
+  "youtube", "github", "podcast", "academic",
+];
+
+function buildEnrichment(syncResult: {
+  freshnessScore: number;
+  authorityScore: number;
+  specialty: string;
+  entities: IntegrationEnrichment["entities"];
+  categories: string[];
+  author: string | null;
+  publishedAt: string | null;
+}): IntegrationEnrichment {
+  return {
+    freshnessScore: syncResult.freshnessScore,
+    authorityScore: syncResult.authorityScore,
+    specialty: syncResult.specialty,
+    entities: syncResult.entities,
+    categories: syncResult.categories,
+    author: syncResult.author,
+    publishedAt: syncResult.publishedAt,
+  };
+}
 
 router.get("/integrations", async (_req, res): Promise<void> => {
   const items = readCollection<Integration>("integrations");
@@ -17,9 +42,8 @@ router.post("/integrations", async (req, res): Promise<void> => {
     res.status(400).json({ error: "name is required" });
     return;
   }
-  const validTypes = ["url", "rss", "api", "database"];
-  if (!body.type || !validTypes.includes(body.type as string)) {
-    res.status(400).json({ error: `type must be one of: ${validTypes.join(", ")}` });
+  if (!body.type || !VALID_TYPES.includes(body.type as string)) {
+    res.status(400).json({ error: `type must be one of: ${VALID_TYPES.join(", ")}` });
     return;
   }
   if (!body.url || typeof body.url !== "string") {
@@ -27,7 +51,6 @@ router.post("/integrations", async (req, res): Promise<void> => {
     return;
   }
 
-  const items = readCollection<Integration>("integrations");
   const now = new Date().toISOString();
   const item: Integration = {
     id: generateId(),
@@ -38,38 +61,62 @@ router.post("/integrations", async (req, res): Promise<void> => {
     lastSynced: null,
     tags: Array.isArray(body.tags) ? (body.tags as string[]) : [],
     notes: typeof body.notes === "string" ? body.notes : null,
+    enrichment: null,
     createdAt: now,
   };
 
+  // Save immediately so it exists even if sync fails
+  const items = readCollection<Integration>("integrations");
   items.push(item);
   writeCollection("integrations", items);
-  req.log.info({ id: item.id }, "Integration created — auto-syncing");
 
-  // Auto-sync immediately after save
+  req.log.info({ id: item.id, type: item.type }, "Integration created — auto-syncing");
+
   const syncResult = await syncIntegration(item.type, item.url, item.name);
 
-  // Merge extracted tags and update status
+  // Update with sync results
   const current = readCollection<Integration>("integrations");
   const idx = current.findIndex((i) => i.id === item.id);
   if (idx >= 0) {
-    const merged = [...new Set([...item.tags, ...syncResult.tags])];
-    current[idx] = {
-      ...current[idx],
-      tags: merged,
-      status: syncResult.success ? "active" : "error",
-      lastSynced: syncResult.syncedAt,
-      notes: syncResult.success
-        ? (syncResult.description ?? item.notes)
-        : `Sync failed: ${syncResult.error}`,
-    };
+    if (syncResult.success && syncResult.tags.length > 0) {
+      const merged = [...new Set([...item.tags, ...syncResult.tags])];
+      current[idx] = {
+        ...current[idx],
+        tags: merged,
+        status: "active",
+        lastSynced: syncResult.syncedAt,
+        notes: syncResult.description ?? item.notes,
+        enrichment: buildEnrichment(syncResult),
+      };
+      item.tags = merged;
+    } else if (!syncResult.success) {
+      current[idx] = {
+        ...current[idx],
+        lastSynced: syncResult.syncedAt,
+        notes: `Sync error: ${syncResult.error ?? "unknown"} — will retry on next sync`,
+        enrichment: buildEnrichment(syncResult),
+      };
+    } else {
+      // Success but no tags — store enrichment metadata anyway
+      current[idx] = {
+        ...current[idx],
+        lastSynced: syncResult.syncedAt,
+        enrichment: buildEnrichment(syncResult),
+      };
+    }
     writeCollection("integrations", current);
-    item.tags = merged;
-    item.status = current[idx].status;
-    item.lastSynced = syncResult.syncedAt;
+    Object.assign(item, current[idx]);
   }
 
   req.log.info(
-    { id: item.id, tagCount: syncResult.tags.length, success: syncResult.success },
+    {
+      id: item.id,
+      tagCount: syncResult.tags.length,
+      authorityScore: syncResult.authorityScore,
+      freshnessScore: syncResult.freshnessScore,
+      specialty: syncResult.specialty,
+      success: syncResult.success,
+    },
     "Integration sync complete — triggering analysis",
   );
 
@@ -104,7 +151,10 @@ router.patch("/integrations/:id", async (req, res): Promise<void> => {
   const updated: Integration = {
     ...existing,
     name: typeof body.name === "string" ? body.name : existing.name,
-    type: typeof body.type === "string" ? (body.type as Integration["type"]) : existing.type,
+    type:
+      typeof body.type === "string" && VALID_TYPES.includes(body.type)
+        ? (body.type as Integration["type"])
+        : existing.type,
     url: typeof body.url === "string" ? body.url : existing.url,
     status:
       typeof body.status === "string" && validStatuses.includes(body.status)
@@ -113,9 +163,7 @@ router.patch("/integrations/:id", async (req, res): Promise<void> => {
     tags: Array.isArray(body.tags) ? (body.tags as string[]) : existing.tags,
     notes:
       body.notes !== undefined
-        ? typeof body.notes === "string"
-          ? body.notes
-          : null
+        ? typeof body.notes === "string" ? body.notes : null
         : existing.notes,
   };
 
@@ -143,8 +191,9 @@ router.delete("/integrations/:id", async (req, res): Promise<void> => {
 });
 
 /**
- * Manual re-sync — re-fetches the URL, extracts fresh tags, merges them
- * into the integration, and re-runs analysis.
+ * POST /api/integrations/:id/sync
+ * Re-fetch the source, extract fresh tags and enrichment data.
+ * Existing tags are always preserved if the new sync fails.
  */
 router.post("/integrations/:id/sync", async (req, res): Promise<void> => {
   const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
@@ -161,7 +210,6 @@ router.post("/integrations/:id/sync", async (req, res): Promise<void> => {
   const syncResult = await syncIntegration(item.type, item.url, item.name);
 
   if (syncResult.success && syncResult.tags.length > 0) {
-    // Merge new tags with existing ones — preserve any tags that pre-exist
     const merged = [...new Set([...item.tags, ...syncResult.tags])].slice(0, 40);
     items[idx] = {
       ...item,
@@ -169,22 +217,32 @@ router.post("/integrations/:id/sync", async (req, res): Promise<void> => {
       status: "active",
       lastSynced: syncResult.syncedAt,
       notes: syncResult.description ?? item.notes,
+      enrichment: buildEnrichment(syncResult),
     };
   } else {
-    // Sync failed or returned no tags — preserve everything, just record the attempt
+    // Preserve everything — just record the attempt and update enrichment metadata
     items[idx] = {
       ...item,
       lastSynced: syncResult.syncedAt,
       notes: syncResult.success
         ? item.notes
-        : `Last sync error: ${syncResult.error ?? "unknown"} (existing tags preserved)`,
+        : `Last sync error (${syncResult.syncedAt}): ${syncResult.error ?? "unknown"} — existing tags preserved`,
+      enrichment: syncResult.authorityScore > 0
+        ? buildEnrichment(syncResult)
+        : item.enrichment,
     };
   }
 
   writeCollection("integrations", items);
 
   req.log.info(
-    { id, tagCount: syncResult.tags.length, success: syncResult.success },
+    {
+      id,
+      tagCount: syncResult.tags.length,
+      authorityScore: syncResult.authorityScore,
+      freshnessScore: syncResult.freshnessScore,
+      success: syncResult.success,
+    },
     "Re-sync complete — triggering analysis",
   );
 

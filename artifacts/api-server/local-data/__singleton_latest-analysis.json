@@ -2,157 +2,139 @@
   "scores": [
     {
       "dimension": "business",
-      "score": 10,
-      "normalizedScore": 0.16,
+      "score": 33.47,
+      "normalizedScore": 0.45,
       "contributingTags": [
-        "url",
-        "Creative Capital Foundation"
+        "written communication",
+        "external data integration",
+        "community",
+        "awardee events",
+        "creative capital",
+        "capital awardees",
+        "innovative works",
+        "artistic freedom",
+        "individual artists",
+        "prize artists",
+        "research",
+        "artists"
       ],
-      "level": "weak"
+      "level": "moderate",
+      "confirmedByMultipleSources": true
     },
     {
       "dimension": "community",
-      "score": 32.5,
-      "normalizedScore": 0.5,
+      "score": 58.59,
+      "normalizedScore": 0.79,
       "contributingTags": [
         "written communication",
         "external data integration",
         "community",
+        "awardee events",
         "creative capital",
-        "artistic freedom",
-        "prize artists",
         "capital awardees",
         "innovative works",
-        "capital foundation",
-        "individual artists"
+        "artistic freedom",
+        "individual artists",
+        "prize artists",
+        "Urban Arts Movement",
+        "urban"
       ],
-      "level": "moderate"
+      "level": "strong",
+      "confirmedByMultipleSources": true
     },
     {
       "dimension": "cultural",
-      "score": 59.8,
-      "normalizedScore": 0.93,
+      "score": 59.71,
+      "normalizedScore": 0.8,
       "contributingTags": [
         "written communication",
         "external data integration",
         "community",
+        "awardee events",
         "creative capital",
-        "artistic freedom",
-        "prize artists",
         "capital awardees",
         "innovative works",
-        "capital foundation",
-        "individual artists"
+        "artistic freedom",
+        "individual artists",
+        "prize artists",
+        "arts",
+        "Urban Arts Movement"
       ],
-      "level": "strong"
+      "level": "strong",
+      "confirmedByMultipleSources": true
     },
     {
       "dimension": "regional",
-      "score": 34.1,
-      "normalizedScore": 0.53,
+      "score": 55.44,
+      "normalizedScore": 0.74,
       "contributingTags": [
         "written communication",
         "external data integration",
         "community",
+        "awardee events",
         "creative capital",
-        "artistic freedom",
-        "prize artists",
         "capital awardees",
         "innovative works",
-        "capital foundation",
-        "individual artists"
+        "artistic freedom",
+        "individual artists",
+        "prize artists",
+        "Chicago, USA",
+        "urban"
       ],
-      "level": "moderate"
+      "level": "strong",
+      "confirmedByMultipleSources": true
     },
     {
       "dimension": "creative",
-      "score": 64.5,
+      "score": 74.63,
       "normalizedScore": 1,
       "contributingTags": [
         "written communication",
         "external data integration",
         "community",
+        "awardee events",
         "creative capital",
-        "artistic freedom",
-        "prize artists",
         "capital awardees",
         "innovative works",
-        "capital foundation",
-        "individual artists"
+        "artistic freedom",
+        "individual artists",
+        "prize artists",
+        "arts",
+        "urban"
       ],
-      "level": "strong"
+      "level": "strong",
+      "confirmedByMultipleSources": true
     }
   ],
-  "gaps": [
-    "business"
-  ],
+  "gaps": [],
   "strengths": [
+    "community",
     "cultural",
+    "regional",
     "creative"
   ],
   "recommendations": [
     {
-      "id": "1779924009396-cvq3026",
-      "title": "Develop a revenue strategy for arts",
+      "id": "1779924649319-exa3lcs",
+      "title": "Establish a market positioning framework",
       "category": "business",
-      "priority": "high",
-      "rationale": "Business dimension is underrepresented. A clear revenue model or value exchange framework will strengthen long-term sustainability.",
+      "priority": "low",
+      "rationale": "Business is present but has room for growth. Positioning in your market or community context will help focus resources and communicate value effectively.",
       "actions": [
-        "Map out your core value proposition",
-        "Identify potential revenue streams or funding sources",
-        "Define your target customer or beneficiary clearly",
-        "Research comparable business models in your sector",
-        "Set measurable business milestones for the next 90 days"
+        "Conduct a competitive landscape scan",
+        "Write a one-sentence positioning statement",
+        "Identify your top three differentiators",
+        "Validate assumptions with 3-5 potential users or partners"
       ],
       "relatedResources": [
         "National Endowment for the Arts",
         "Small Business Development Center"
       ],
       "status": "pending",
-      "score": 84,
+      "score": 33,
       "source": "algorithmic",
       "notes": null,
-      "createdAt": "2026-05-27T23:20:09.396Z"
-    },
-    {
-      "id": "1779924009396-4wyjukx",
-      "title": "Develop a partnership and coalition-building plan",
-      "category": "community",
-      "priority": "low",
-      "rationale": "Community is present but has room for growth. Formal partnerships increase reach, credibility, and resource access in your target community.",
-      "actions": [
-        "List 3-5 organizations whose mission aligns with yours",
-        "Draft a brief mutual-benefit partnership pitch",
-        "Set up initial conversations within the next 30 days",
-        "Define clear roles and expectations for each partnership"
-      ],
-      "relatedResources": [
-        "National Endowment for the Arts"
-      ],
-      "status": "pending",
-      "score": 30,
-      "source": "algorithmic",
-      "notes": null,
-      "createdAt": "2026-05-27T23:20:09.396Z"
-    },
-    {
-      "id": "1779924009396-od86u0z",
-      "title": "Develop a place-based impact strategy",
-      "category": "regional",
-      "priority": "low",
-      "rationale": "Regional is present but has room for growth. Place-based strategies anchor your work in specific community realities and increase measurability.",
-      "actions": [
-        "Define your geographic scope clearly (neighborhood, city, region)",
-        "Gather demographic and economic data for your area",
-        "Identify 3 hyper-local partners or champions",
-        "Design outcomes that are measurable at the regional level"
-      ],
-      "relatedResources": [],
-      "status": "pending",
-      "score": 28,
-      "source": "algorithmic",
-      "notes": null,
-      "createdAt": "2026-05-27T23:20:09.396Z"
+      "createdAt": "2026-05-27T23:30:49.319Z"
     }
   ],
   "designProfile": {
@@ -201,6 +183,7 @@
       "expressive",
       "gallery-inspired",
       "high-contrast",
+      "business-forward",
       "community-forward",
       "cultural-forward",
       "regional-forward",
@@ -218,8 +201,814 @@
       "Creative industry visual references"
     ],
     "rationale": "Arts sector identity calls for a gallery-inspired palette with strong contrast and expressive typography.",
-    "updatedAt": "2026-05-27T23:20:09.397Z"
+    "updatedAt": "2026-05-27T23:30:49.319Z"
   },
-  "summary": "Analysis based on 14 inputs across 5 dimensions. Strong coverage in: cultural, creative. Key gaps identified in: business — these are the highest-priority areas for development. 2 ecosystem resource(s) available to support recommendations.",
-  "analyzedAt": "2026-05-27T23:20:09.397Z"
+  "summary": "Analysis based on 17 inputs across 5 dimensions. Strong coverage in: community, cultural, regional, creative. 2 ecosystem resource(s) available to support recommendations.",
+  "insights": {
+    "confidence": 0.76,
+    "confidenceLabel": "high",
+    "coherence": 0.75,
+    "coherenceLabel": "strong",
+    "momentum": 1,
+    "momentumLabel": "active",
+    "sourceDiversity": 0.75,
+    "coverageDensity": {
+      "business": 12,
+      "community": 12,
+      "cultural": 12,
+      "regional": 12,
+      "creative": 12
+    },
+    "dimensionInsights": [
+      {
+        "dimension": "business",
+        "inputCount": 8,
+        "sourceTypes": [
+          "brainstorm",
+          "integration",
+          "framework"
+        ],
+        "topTags": [
+          "written communication",
+          "external data integration",
+          "community",
+          "awardee events",
+          "creative capital"
+        ],
+        "confirmed": true,
+        "contradicted": false
+      },
+      {
+        "dimension": "community",
+        "inputCount": 8,
+        "sourceTypes": [
+          "brainstorm",
+          "integration",
+          "framework"
+        ],
+        "topTags": [
+          "written communication",
+          "external data integration",
+          "community",
+          "awardee events",
+          "creative capital"
+        ],
+        "confirmed": true,
+        "contradicted": false
+      },
+      {
+        "dimension": "cultural",
+        "inputCount": 8,
+        "sourceTypes": [
+          "brainstorm",
+          "integration",
+          "framework"
+        ],
+        "topTags": [
+          "written communication",
+          "external data integration",
+          "community",
+          "awardee events",
+          "creative capital"
+        ],
+        "confirmed": true,
+        "contradicted": true
+      },
+      {
+        "dimension": "regional",
+        "inputCount": 8,
+        "sourceTypes": [
+          "brainstorm",
+          "integration",
+          "framework"
+        ],
+        "topTags": [
+          "written communication",
+          "external data integration",
+          "community",
+          "awardee events",
+          "creative capital"
+        ],
+        "confirmed": true,
+        "contradicted": true
+      },
+      {
+        "dimension": "creative",
+        "inputCount": 8,
+        "sourceTypes": [
+          "brainstorm",
+          "integration",
+          "framework"
+        ],
+        "topTags": [
+          "written communication",
+          "external data integration",
+          "community",
+          "awardee events",
+          "creative capital"
+        ],
+        "confirmed": true,
+        "contradicted": false
+      }
+    ],
+    "tagCoOccurrence": [
+      {
+        "tagA": "capital awardees",
+        "tagB": "creative capital",
+        "count": 5
+      },
+      {
+        "tagA": "creative capital",
+        "tagB": "innovative works",
+        "count": 5
+      },
+      {
+        "tagA": "artistic freedom",
+        "tagB": "creative capital",
+        "count": 5
+      },
+      {
+        "tagA": "creative capital",
+        "tagB": "individual artists",
+        "count": 5
+      },
+      {
+        "tagA": "creative capital",
+        "tagB": "prize artists",
+        "count": 5
+      },
+      {
+        "tagA": "capital awardees",
+        "tagB": "innovative works",
+        "count": 5
+      },
+      {
+        "tagA": "artistic freedom",
+        "tagB": "capital awardees",
+        "count": 5
+      },
+      {
+        "tagA": "capital awardees",
+        "tagB": "individual artists",
+        "count": 5
+      },
+      {
+        "tagA": "capital awardees",
+        "tagB": "prize artists",
+        "count": 5
+      },
+      {
+        "tagA": "artistic freedom",
+        "tagB": "innovative works",
+        "count": 5
+      },
+      {
+        "tagA": "individual artists",
+        "tagB": "innovative works",
+        "count": 5
+      },
+      {
+        "tagA": "innovative works",
+        "tagB": "prize artists",
+        "count": 5
+      },
+      {
+        "tagA": "artistic freedom",
+        "tagB": "individual artists",
+        "count": 5
+      },
+      {
+        "tagA": "artistic freedom",
+        "tagB": "prize artists",
+        "count": 5
+      },
+      {
+        "tagA": "individual artists",
+        "tagB": "prize artists",
+        "count": 5
+      },
+      {
+        "tagA": "awardee events",
+        "tagB": "creative capital",
+        "count": 4
+      },
+      {
+        "tagA": "awardee events",
+        "tagB": "capital awardees",
+        "count": 4
+      },
+      {
+        "tagA": "awardee events",
+        "tagB": "innovative works",
+        "count": 4
+      },
+      {
+        "tagA": "awardee events",
+        "tagB": "state prize",
+        "count": 4
+      },
+      {
+        "tagA": "artistic freedom",
+        "tagB": "awardee events",
+        "count": 4
+      }
+    ],
+    "allTags": [
+      {
+        "tag": "awardee events",
+        "count": 5
+      },
+      {
+        "tag": "creative capital",
+        "count": 5
+      },
+      {
+        "tag": "capital awardees",
+        "count": 5
+      },
+      {
+        "tag": "innovative works",
+        "count": 5
+      },
+      {
+        "tag": "artistic freedom",
+        "count": 5
+      },
+      {
+        "tag": "individual artists",
+        "count": 5
+      },
+      {
+        "tag": "prize artists",
+        "count": 5
+      },
+      {
+        "tag": "community",
+        "count": 4
+      },
+      {
+        "tag": "state prize",
+        "count": 4
+      },
+      {
+        "tag": "visionary artists",
+        "count": 4
+      },
+      {
+        "tag": "artists innovative",
+        "count": 4
+      },
+      {
+        "tag": "explore state",
+        "count": 4
+      },
+      {
+        "tag": "explore creative",
+        "count": 4
+      },
+      {
+        "tag": "capital mahler",
+        "count": 4
+      },
+      {
+        "tag": "mahler lewitt",
+        "count": 4
+      },
+      {
+        "tag": "capital foundation",
+        "count": 4
+      },
+      {
+        "tag": "local",
+        "count": 3
+      },
+      {
+        "tag": "grassroots",
+        "count": 3
+      },
+      {
+        "tag": "grounded",
+        "count": 3
+      },
+      {
+        "tag": "lewitt studios",
+        "count": 3
+      },
+      {
+        "tag": "studios international",
+        "count": 3
+      },
+      {
+        "tag": "international residency",
+        "count": 3
+      },
+      {
+        "tag": "report years",
+        "count": 3
+      },
+      {
+        "tag": "years impact",
+        "count": 3
+      },
+      {
+        "tag": "impact creative",
+        "count": 3
+      },
+      {
+        "tag": "capital anniversary",
+        "count": 3
+      },
+      {
+        "tag": "sonny rollins",
+        "count": 3
+      },
+      {
+        "tag": "kind blue",
+        "count": 3
+      },
+      {
+        "tag": "fire destroyed",
+        "count": 3
+      },
+      {
+        "tag": "brazil national",
+        "count": 3
+      },
+      {
+        "tag": "national museum",
+        "count": 3
+      },
+      {
+        "tag": "opera australia",
+        "count": 3
+      },
+      {
+        "tag": "requires million",
+        "count": 3
+      },
+      {
+        "tag": "government",
+        "count": 3
+      },
+      {
+        "tag": "disney",
+        "count": 3
+      },
+      {
+        "tag": "radio",
+        "count": 3
+      },
+      {
+        "tag": "memory",
+        "count": 3
+      },
+      {
+        "tag": "company",
+        "count": 3
+      },
+      {
+        "tag": "weekend",
+        "count": 3
+      },
+      {
+        "tag": "funding",
+        "count": 3
+      },
+      {
+        "tag": "costs",
+        "count": 3
+      },
+      {
+        "tag": "daylight",
+        "count": 3
+      },
+      {
+        "tag": "dance",
+        "count": 3
+      },
+      {
+        "tag": "round daylight savings time",
+        "count": 3
+      },
+      {
+        "tag": "facing serious cash crunch",
+        "count": 3
+      },
+      {
+        "tag": "the savannah banana phenomenon",
+        "count": 3
+      },
+      {
+        "tag": "creative",
+        "count": 2
+      },
+      {
+        "tag": "visual",
+        "count": 2
+      },
+      {
+        "tag": "music",
+        "count": 2
+      },
+      {
+        "tag": "chicago",
+        "count": 2
+      },
+      {
+        "tag": "explore the 2026 state of the art prize artists",
+        "count": 2
+      },
+      {
+        "tag": "fostering artistic freedom for future generations",
+        "count": 2
+      },
+      {
+        "tag": "fostering artistic",
+        "count": 2
+      },
+      {
+        "tag": "freedom future",
+        "count": 2
+      },
+      {
+        "tag": "future generations",
+        "count": 2
+      },
+      {
+        "tag": "anniversary report",
+        "count": 2
+      },
+      {
+        "tag": "carnival join",
+        "count": 2
+      },
+      {
+        "tag": "join creative",
+        "count": 2
+      },
+      {
+        "tag": "capital carnival",
+        "count": 2
+      },
+      {
+        "tag": "oscar hammerstein",
+        "count": 2
+      },
+      {
+        "tag": "rebuild",
+        "count": 2
+      },
+      {
+        "tag": "school",
+        "count": 2
+      },
+      {
+        "tag": "eyewitness",
+        "count": 2
+      },
+      {
+        "tag": "reina",
+        "count": 2
+      },
+      {
+        "tag": "collections",
+        "count": 2
+      },
+      {
+        "tag": "force",
+        "count": 2
+      },
+      {
+        "tag": "what it s becoming",
+        "count": 2
+      },
+      {
+        "tag": "spotify",
+        "count": 2
+      },
+      {
+        "tag": "regional",
+        "count": 1
+      },
+      {
+        "tag": "festival",
+        "count": 1
+      },
+      {
+        "tag": "research",
+        "count": 1
+      },
+      {
+        "tag": "artists",
+        "count": 1
+      },
+      {
+        "tag": "arts & culture",
+        "count": 1
+      },
+      {
+        "tag": "technology",
+        "count": 1
+      },
+      {
+        "tag": "design & creative",
+        "count": 1
+      },
+      {
+        "tag": "real estate",
+        "count": 1
+      },
+      {
+        "tag": "finance",
+        "count": 1
+      },
+      {
+        "tag": "rotator",
+        "count": 1
+      },
+      {
+        "tag": "fostering artistic freedom \nfor future generations",
+        "count": 1
+      },
+      {
+        "tag": "explore 2026",
+        "count": 1
+      },
+      {
+        "tag": "field required",
+        "count": 1
+      },
+      {
+        "tag": "state art",
+        "count": 1
+      },
+      {
+        "tag": "art prize",
+        "count": 1
+      },
+      {
+        "tag": "2026 state",
+        "count": 1
+      },
+      {
+        "tag": "thanks subscribing",
+        "count": 1
+      },
+      {
+        "tag": "subscribing please",
+        "count": 1
+      },
+      {
+        "tag": "please check",
+        "count": 1
+      },
+      {
+        "tag": "check email",
+        "count": 1
+      },
+      {
+        "tag": "email confirm",
+        "count": 1
+      },
+      {
+        "tag": "confirm subscription",
+        "count": 1
+      },
+      {
+        "tag": "name field",
+        "count": 1
+      },
+      {
+        "tag": "2026 creative",
+        "count": 1
+      },
+      {
+        "tag": "carnival 2026",
+        "count": 1
+      },
+      {
+        "tag": "june 2026",
+        "count": 1
+      },
+      {
+        "tag": "artists explore",
+        "count": 1
+      },
+      {
+        "tag": "generations fostering",
+        "count": 1
+      },
+      {
+        "tag": "events biennale",
+        "count": 1
+      },
+      {
+        "tag": "biennale venezia",
+        "count": 1
+      },
+      {
+        "tag": "venezia minor",
+        "count": 1
+      },
+      {
+        "tag": "minor keys",
+        "count": 1
+      },
+      {
+        "tag": "sadie barnette",
+        "count": 1
+      },
+      {
+        "tag": "million million",
+        "count": 1
+      },
+      {
+        "tag": "office",
+        "count": 1
+      },
+      {
+        "tag": "art",
+        "count": 1
+      },
+      {
+        "tag": "creative-coding",
+        "count": 1
+      },
+      {
+        "tag": "design",
+        "count": 1
+      },
+      {
+        "tag": "education",
+        "count": 1
+      },
+      {
+        "tag": "graphics",
+        "count": 1
+      },
+      {
+        "tag": "html",
+        "count": 1
+      },
+      {
+        "tag": "javascript",
+        "count": 1
+      },
+      {
+        "tag": "learning",
+        "count": 1
+      },
+      {
+        "tag": "p5js",
+        "count": 1
+      },
+      {
+        "tag": "processing",
+        "count": 1
+      },
+      {
+        "tag": "sound",
+        "count": 1
+      },
+      {
+        "tag": "open source",
+        "count": 1
+      },
+      {
+        "tag": "software",
+        "count": 1
+      },
+      {
+        "tag": "p5.js",
+        "count": 1
+      },
+      {
+        "tag": "coding",
+        "count": 1
+      },
+      {
+        "tag": "doug",
+        "count": 1
+      },
+      {
+        "tag": "media",
+        "count": 1
+      },
+      {
+        "tag": "words",
+        "count": 1
+      },
+      {
+        "tag": "ideas",
+        "count": 1
+      },
+      {
+        "tag": "people",
+        "count": 1
+      },
+      {
+        "tag": "issues",
+        "count": 1
+      },
+      {
+        "tag": "theatre",
+        "count": 1
+      },
+      {
+        "tag": "ajblogs",
+        "count": 1
+      },
+      {
+        "tag": "wigmore hall",
+        "count": 1
+      },
+      {
+        "tag": "ticket sales",
+        "count": 1
+      },
+      {
+        "tag": "since",
+        "count": 1
+      },
+      {
+        "tag": "morning",
+        "count": 1
+      },
+      {
+        "tag": "smithsonian",
+        "count": 1
+      },
+      {
+        "tag": "urban",
+        "count": 1
+      },
+      {
+        "tag": "arts",
+        "count": 1
+      },
+      {
+        "tag": "contemporary",
+        "count": 1
+      },
+      {
+        "tag": "visual arts",
+        "count": 1
+      },
+      {
+        "tag": "exhibition",
+        "count": 1
+      },
+      {
+        "tag": "gallery",
+        "count": 1
+      },
+      {
+        "tag": "artist",
+        "count": 1
+      },
+      {
+        "tag": "community arts",
+        "count": 1
+      },
+      {
+        "tag": "participatory",
+        "count": 1
+      },
+      {
+        "tag": "engagement",
+        "count": 1
+      },
+      {
+        "tag": "international",
+        "count": 1
+      },
+      {
+        "tag": "diaspora",
+        "count": 1
+      },
+      {
+        "tag": "multicultural",
+        "count": 1
+      },
+      {
+        "tag": "cross-cultural",
+        "count": 1
+      },
+      {
+        "tag": "global",
+        "count": 1
+      }
+    ],
+    "namedEntitySummary": {
+      "totalPeople": 0,
+      "totalOrganizations": 0,
+      "totalPlaces": 1,
+      "topPlaces": [
+        "Chicago, USA"
+      ],
+      "topOrganizations": []
+    },
+    "computedAt": "2026-05-27T23:30:49.319Z"
+  },
+  "analyzedAt": "2026-05-27T23:30:49.324Z"
 }

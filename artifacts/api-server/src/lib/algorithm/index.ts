@@ -9,6 +9,7 @@ import { generateRecommendations, buildAnalysisSummary } from "./recommender";
 import { generateDesignProfile } from "./design";
 import { autoPopulateCulturalFrameworks, autoPopulateEcosystem } from "./auto-populate";
 import { buildIdentityFromContent } from "./identity-builder";
+import { computeInsights } from "./insights";
 import type {
   AlgorithmInputs,
   AnalysisResult,
@@ -83,7 +84,10 @@ export function runAnalysis(): AnalysisResult {
   const designProfile = generateDesignProfile(scores, inputs);
   writeSingleton<DesignProfile>("design", designProfile);
 
-  // Step 7: Build summary and persist result
+  // Step 7: Compute insights layer
+  const insights = computeInsights(inputs, scores);
+
+  // Step 8: Build summary and persist result
   const summary = buildAnalysisSummary(scores, inputs);
   const analyzedAt = new Date().toISOString();
 
@@ -94,6 +98,7 @@ export function runAnalysis(): AnalysisResult {
     recommendations: allRecommendations,
     designProfile,
     summary,
+    insights,
     analyzedAt,
   };
 

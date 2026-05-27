@@ -18,5 +18,25 @@
     "region": "North America",
     "relevanceScore": 0,
     "createdAt": "2026-05-27T22:58:12.249Z"
+  },
+  {
+    "name": "Small Business Development Center",
+    "type": "service",
+    "description": "Auto-suggested: Free consulting and training for small businesses and entrepreneurs.",
+    "url": "https://www.sba.gov/local-assistance/resource-partners/small-business-development-centers-sbdc",
+    "tags": [
+      "business development",
+      "consulting",
+      "startup",
+      "strategy"
+    ],
+    "sector": [
+      "business",
+      "entrepreneurship"
+    ],
+    "region": "North America",
+    "id": "1779923120982-oxv4l6h",
+    "relevanceScore": 95,
+    "createdAt": "2026-05-27T23:05:20.982Z"
   }
 ]

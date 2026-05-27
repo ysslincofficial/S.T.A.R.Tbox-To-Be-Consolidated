@@ -1,6 +1,6 @@
 [
   {
-    "id": "1779922697354-cuunlnh",
+    "id": "1779923120983-r367ou6",
     "title": "Develop a revenue strategy for arts",
     "category": "business",
     "priority": "high",
@@ -13,33 +13,13 @@
       "Set measurable business milestones for the next 90 days"
     ],
     "relatedResources": [
-      "National Endowment for the Arts"
+      "National Endowment for the Arts",
+      "Small Business Development Center"
     ],
     "status": "pending",
-    "score": 83,
+    "score": 95,
     "source": "algorithmic",
     "notes": null,
-    "createdAt": "2026-05-27T22:58:17.354Z"
-  },
-  {
-    "id": "1779922697354-n1uunq3",
-    "title": "Create a cultural narrative framework",
-    "category": "cultural",
-    "priority": "low",
-    "rationale": "Cultural is present but has room for growth. A structured narrative that honors cultural context will deepen authenticity and community trust.",
-    "actions": [
-      "Identify the core cultural stories that underpin your work",
-      "Map those stories to your project goals and values",
-      "Develop culturally specific communication materials",
-      "Pilot materials with target cultural communities"
-    ],
-    "relatedResources": [
-      "National Endowment for the Arts"
-    ],
-    "status": "pending",
-    "score": 27,
-    "source": "algorithmic",
-    "notes": null,
-    "createdAt": "2026-05-27T22:58:17.354Z"
+    "createdAt": "2026-05-27T23:05:20.982Z"
   }
 ]

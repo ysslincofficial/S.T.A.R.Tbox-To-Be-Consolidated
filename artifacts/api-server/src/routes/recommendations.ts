@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { readCollection, writeCollection, generateId } from "../lib/storage";
+import { runAnalysis } from "../lib/algorithm";
 import type { Recommendation } from "../lib/algorithm/types";
 
 const router: IRouter = Router();
@@ -39,7 +40,9 @@ router.post("/recommendations", async (req, res): Promise<void> => {
     priority: body.priority as Recommendation["priority"],
     rationale: body.rationale,
     actions: Array.isArray(body.actions) ? (body.actions as string[]) : [],
-    relatedResources: Array.isArray(body.relatedResources) ? (body.relatedResources as string[]) : [],
+    relatedResources: Array.isArray(body.relatedResources)
+      ? (body.relatedResources as string[])
+      : [],
     status: "pending",
     score: 0,
     source: "manual",
@@ -49,7 +52,7 @@ router.post("/recommendations", async (req, res): Promise<void> => {
 
   items.push(item);
   writeCollection("recommendations", items);
-  req.log.info({ id: item.id }, "Recommendation created");
+  req.log.info({ id: item.id }, "Manual recommendation created");
   res.status(201).json(item);
 });
 
@@ -90,9 +93,7 @@ router.patch("/recommendations/:id", async (req, res): Promise<void> => {
         : existing.priority,
     notes:
       body.notes !== undefined
-        ? typeof body.notes === "string"
-          ? body.notes
-          : null
+        ? typeof body.notes === "string" ? body.notes : null
         : existing.notes,
   };
 
@@ -113,6 +114,8 @@ router.delete("/recommendations/:id", async (req, res): Promise<void> => {
   items.splice(idx, 1);
   writeCollection("recommendations", items);
   req.log.info({ id }, "Recommendation deleted");
+
+  runAnalysis();
   res.sendStatus(204);
 });
 

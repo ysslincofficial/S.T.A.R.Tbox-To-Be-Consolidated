@@ -1,0 +1,184 @@
+{
+  "scores": [
+    {
+      "dimension": "business",
+      "score": 1,
+      "normalizedScore": 0.05,
+      "contributingTags": [],
+      "level": "weak"
+    },
+    {
+      "dimension": "community",
+      "score": 19,
+      "normalizedScore": 1,
+      "contributingTags": [
+        "build community programs",
+        "increase visibility",
+        "creative vision",
+        "music",
+        "cultural exchange",
+        "Urban Arts Movement",
+        "urban",
+        "grassroots",
+        "arts",
+        "community"
+      ],
+      "level": "strong"
+    },
+    {
+      "dimension": "cultural",
+      "score": 18.8,
+      "normalizedScore": 0.99,
+      "contributingTags": [
+        "build community programs",
+        "increase visibility",
+        "creative vision",
+        "music",
+        "cultural exchange",
+        "arts",
+        "Urban Arts Movement",
+        "urban",
+        "grassroots",
+        "community"
+      ],
+      "level": "strong"
+    },
+    {
+      "dimension": "regional",
+      "score": 15.6,
+      "normalizedScore": 0.82,
+      "contributingTags": [
+        "build community programs",
+        "increase visibility",
+        "creative vision",
+        "music",
+        "cultural exchange",
+        "North America",
+        "urban",
+        "grassroots",
+        "arts",
+        "community"
+      ],
+      "level": "strong"
+    },
+    {
+      "dimension": "creative",
+      "score": 16,
+      "normalizedScore": 0.84,
+      "contributingTags": [
+        "build community programs",
+        "increase visibility",
+        "creative vision",
+        "music",
+        "cultural exchange",
+        "arts",
+        "urban",
+        "grassroots",
+        "community",
+        "local"
+      ],
+      "level": "strong"
+    }
+  ],
+  "gaps": [
+    "business"
+  ],
+  "strengths": [
+    "community",
+    "cultural",
+    "regional",
+    "creative"
+  ],
+  "recommendations": [
+    {
+      "id": "1779923120983-r367ou6",
+      "title": "Develop a revenue strategy for arts",
+      "category": "business",
+      "priority": "high",
+      "rationale": "Business dimension is underrepresented. A clear revenue model or value exchange framework will strengthen long-term sustainability.",
+      "actions": [
+        "Map out your core value proposition",
+        "Identify potential revenue streams or funding sources",
+        "Define your target customer or beneficiary clearly",
+        "Research comparable business models in your sector",
+        "Set measurable business milestones for the next 90 days"
+      ],
+      "relatedResources": [
+        "National Endowment for the Arts",
+        "Small Business Development Center"
+      ],
+      "status": "pending",
+      "score": 95,
+      "source": "algorithmic",
+      "notes": null,
+      "createdAt": "2026-05-27T23:05:20.982Z"
+    }
+  ],
+  "designProfile": {
+    "fonts": [
+      {
+        "name": "Playfair Display",
+        "category": "serif",
+        "rationale": "Authoritative and artistic — bridges editorial and fine art"
+      },
+      {
+        "name": "DM Sans",
+        "category": "sans-serif",
+        "rationale": "Clean companion for body text, balances the expressive serif"
+      }
+    ],
+    "colorPalette": [
+      {
+        "hex": "#1A1A2E",
+        "name": "Deep Indigo",
+        "role": "primary"
+      },
+      {
+        "hex": "#E94560",
+        "name": "Vivid Rose",
+        "role": "accent"
+      },
+      {
+        "hex": "#F5F5F5",
+        "name": "Off White",
+        "role": "background"
+      },
+      {
+        "hex": "#4A4A6A",
+        "name": "Slate Purple",
+        "role": "secondary"
+      },
+      {
+        "hex": "#D4D4D4",
+        "name": "Light Gray",
+        "role": "neutral"
+      }
+    ],
+    "layoutStyle": "expressive-editorial",
+    "aestheticTags": [
+      "bold",
+      "expressive",
+      "gallery-inspired",
+      "high-contrast",
+      "community-forward",
+      "cultural-forward",
+      "regional-forward",
+      "creative-forward",
+      "urban",
+      "grassroots",
+      "arts",
+      "visually-rich"
+    ],
+    "inspirationSources": [
+      "Contemporary gallery spaces",
+      "Independent art publications",
+      "Street art culture",
+      "Cultural frameworks: Urban Arts Movement, Contemporary Arts Ecosystem, Cultural Community Practice, Global Arts Identity",
+      "Creative industry visual references"
+    ],
+    "rationale": "Arts sector identity calls for a gallery-inspired palette with strong contrast and expressive typography.",
+    "updatedAt": "2026-05-27T23:05:20.983Z"
+  },
+  "summary": "Analysis based on 6 inputs across 5 dimensions. Strong coverage in: community, cultural, regional, creative. Key gaps identified in: business — these are the highest-priority areas for development. 2 ecosystem resource(s) available to support recommendations.",
+  "analyzedAt": "2026-05-27T23:05:20.983Z"
+}

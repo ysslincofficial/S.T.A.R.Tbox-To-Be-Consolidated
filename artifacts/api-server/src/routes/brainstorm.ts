@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { readCollection, writeCollection, generateId } from "../lib/storage";
+import { runAnalysis } from "../lib/algorithm";
 import type { BrainstormItem } from "../lib/algorithm/types";
 
 const router: IRouter = Router();
@@ -37,8 +38,10 @@ router.post("/brainstorm", async (req, res): Promise<void> => {
 
   items.push(item);
   writeCollection("brainstorm", items);
-  req.log.info({ id: item.id }, "Brainstorm item created");
-  res.status(201).json(item);
+  req.log.info({ id: item.id }, "Brainstorm item created — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.status(201).json({ item, analysis });
 });
 
 router.get("/brainstorm/:id", async (req, res): Promise<void> => {
@@ -74,22 +77,16 @@ router.patch("/brainstorm/:id", async (req, res): Promise<void> => {
         : existing.type,
     content:
       body.content !== undefined
-        ? typeof body.content === "string"
-          ? body.content
-          : null
+        ? typeof body.content === "string" ? body.content : null
         : existing.content,
     filePath:
       body.filePath !== undefined
-        ? typeof body.filePath === "string"
-          ? body.filePath
-          : null
+        ? typeof body.filePath === "string" ? body.filePath : null
         : existing.filePath,
     tags: Array.isArray(body.tags) ? (body.tags as string[]) : existing.tags,
     notes:
       body.notes !== undefined
-        ? typeof body.notes === "string"
-          ? body.notes
-          : null
+        ? typeof body.notes === "string" ? body.notes : null
         : existing.notes,
     dimensions: Array.isArray(body.dimensions)
       ? (body.dimensions as string[])
@@ -98,8 +95,10 @@ router.patch("/brainstorm/:id", async (req, res): Promise<void> => {
 
   items[idx] = updated;
   writeCollection("brainstorm", items);
-  req.log.info({ id }, "Brainstorm item updated");
-  res.json(updated);
+  req.log.info({ id }, "Brainstorm item updated — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.json({ item: updated, analysis });
 });
 
 router.delete("/brainstorm/:id", async (req, res): Promise<void> => {
@@ -112,7 +111,9 @@ router.delete("/brainstorm/:id", async (req, res): Promise<void> => {
   }
   items.splice(idx, 1);
   writeCollection("brainstorm", items);
-  req.log.info({ id }, "Brainstorm item deleted");
+  req.log.info({ id }, "Brainstorm item deleted — triggering analysis");
+
+  runAnalysis();
   res.sendStatus(204);
 });
 

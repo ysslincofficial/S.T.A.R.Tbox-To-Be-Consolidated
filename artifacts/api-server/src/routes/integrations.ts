@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { readCollection, writeCollection, generateId } from "../lib/storage";
+import { runAnalysis } from "../lib/algorithm";
 import type { Integration } from "../lib/algorithm/types";
 
 const router: IRouter = Router();
@@ -41,8 +42,10 @@ router.post("/integrations", async (req, res): Promise<void> => {
 
   items.push(item);
   writeCollection("integrations", items);
-  req.log.info({ id: item.id }, "Integration created");
-  res.status(201).json(item);
+  req.log.info({ id: item.id }, "Integration created — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.status(201).json({ integration: item, analysis });
 });
 
 router.get("/integrations/:id", async (req, res): Promise<void> => {
@@ -72,8 +75,7 @@ router.patch("/integrations/:id", async (req, res): Promise<void> => {
   const updated: Integration = {
     ...existing,
     name: typeof body.name === "string" ? body.name : existing.name,
-    type:
-      typeof body.type === "string" ? (body.type as Integration["type"]) : existing.type,
+    type: typeof body.type === "string" ? (body.type as Integration["type"]) : existing.type,
     url: typeof body.url === "string" ? body.url : existing.url,
     status:
       typeof body.status === "string" && validStatuses.includes(body.status)
@@ -82,16 +84,16 @@ router.patch("/integrations/:id", async (req, res): Promise<void> => {
     tags: Array.isArray(body.tags) ? (body.tags as string[]) : existing.tags,
     notes:
       body.notes !== undefined
-        ? typeof body.notes === "string"
-          ? body.notes
-          : null
+        ? typeof body.notes === "string" ? body.notes : null
         : existing.notes,
   };
 
   items[idx] = updated;
   writeCollection("integrations", items);
-  req.log.info({ id }, "Integration updated");
-  res.json(updated);
+  req.log.info({ id }, "Integration updated — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.json({ integration: updated, analysis });
 });
 
 router.delete("/integrations/:id", async (req, res): Promise<void> => {
@@ -104,7 +106,9 @@ router.delete("/integrations/:id", async (req, res): Promise<void> => {
   }
   items.splice(idx, 1);
   writeCollection("integrations", items);
-  req.log.info({ id }, "Integration deleted");
+  req.log.info({ id }, "Integration deleted — triggering analysis");
+
+  runAnalysis();
   res.sendStatus(204);
 });
 

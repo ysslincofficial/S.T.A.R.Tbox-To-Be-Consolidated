@@ -1,10 +1,10 @@
 import { Router, type IRouter } from "express";
-import { runAnalysis } from "../lib/algorithm";
+import { runAnalysis, getLatestAnalysis } from "../lib/algorithm";
 
 const router: IRouter = Router();
 
 router.post("/analyze", async (req, res): Promise<void> => {
-  req.log.info("Starting algorithmic analysis");
+  req.log.info("Manual analysis triggered");
   const result = runAnalysis();
   req.log.info(
     {
@@ -14,6 +14,17 @@ router.post("/analyze", async (req, res): Promise<void> => {
     },
     "Analysis complete",
   );
+  res.json(result);
+});
+
+router.get("/analyze/latest", async (req, res): Promise<void> => {
+  const result = getLatestAnalysis();
+  if (!result) {
+    res.status(404).json({
+      error: "No analysis run yet — add at least one input and it will run automatically",
+    });
+    return;
+  }
   res.json(result);
 });
 

@@ -1,7 +1,13 @@
-import { readCollection, readSingleton, writeCollection, writeSingleton } from "../storage";
+import {
+  readCollection,
+  readSingleton,
+  writeCollection,
+  writeSingleton,
+} from "../storage";
 import { scoreDimensions } from "./scorer";
 import { generateRecommendations, buildAnalysisSummary } from "./recommender";
 import { generateDesignProfile } from "./design";
+import { autoPopulateCulturalFrameworks, autoPopulateEcosystem } from "./auto-populate";
 import type {
   AlgorithmInputs,
   AnalysisResult,
@@ -26,7 +32,20 @@ export function loadInputs(): AlgorithmInputs {
 
 export function runAnalysis(): AnalysisResult {
   const inputs = loadInputs();
+
+  // Auto-populate cultural frameworks from identity sector
+  if (inputs.identity) {
+    autoPopulateCulturalFrameworks(inputs.identity);
+    // Reload after potential auto-population
+    inputs.frameworks = readCollection<CulturalFramework>("cultural-frameworks");
+  }
+
   const scores = scoreDimensions(inputs);
+
+  // Auto-populate ecosystem resources for gap dimensions
+  autoPopulateEcosystem(scores, inputs);
+  // Reload ecosystem after potential auto-population
+  inputs.ecosystem = readCollection<EcosystemResource>("ecosystem");
 
   const gaps = scores
     .filter((s) => s.level === "absent" || s.level === "weak")
@@ -36,6 +55,7 @@ export function runAnalysis(): AnalysisResult {
     .filter((s) => s.level === "strong")
     .map((s) => s.dimension);
 
+  // Keep only manual recommendations; algorithmic ones are regenerated fresh each time
   const existingRecs = readCollection<Recommendation>("recommendations").filter(
     (r) => r.source === "manual",
   );
@@ -51,9 +71,7 @@ export function runAnalysis(): AnalysisResult {
   const summary = buildAnalysisSummary(scores, inputs);
   const analyzedAt = new Date().toISOString();
 
-  writeSingleton("last-analyzed", { analyzedAt });
-
-  return {
+  const result: AnalysisResult = {
     scores,
     gaps,
     strengths,
@@ -62,6 +80,15 @@ export function runAnalysis(): AnalysisResult {
     summary,
     analyzedAt,
   };
+
+  writeSingleton<AnalysisResult>("latest-analysis", result);
+  writeSingleton("last-analyzed", { analyzedAt });
+
+  return result;
+}
+
+export function getLatestAnalysis(): AnalysisResult | null {
+  return readSingleton<AnalysisResult>("latest-analysis");
 }
 
 export type {

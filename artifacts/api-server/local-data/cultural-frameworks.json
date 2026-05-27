@@ -13,5 +13,50 @@
     "description": "Framework for understanding urban arts ecosystems",
     "weight": 1.5,
     "createdAt": "2026-05-27T22:58:12.182Z"
+  },
+  {
+    "id": "1779923120980-lqw74i5",
+    "name": "Contemporary Arts Ecosystem",
+    "type": "creative",
+    "tags": [
+      "contemporary",
+      "visual arts",
+      "exhibition",
+      "gallery",
+      "artist"
+    ],
+    "description": "Auto-suggested: Framework for navigating contemporary arts institutions and networks.",
+    "weight": 1,
+    "createdAt": "2026-05-27T23:05:20.980Z"
+  },
+  {
+    "id": "1779923120980-9xy57pr",
+    "name": "Cultural Community Practice",
+    "type": "community",
+    "tags": [
+      "community arts",
+      "participatory",
+      "grassroots",
+      "local",
+      "engagement"
+    ],
+    "description": "Auto-suggested: Community-centered arts practice and participatory programming.",
+    "weight": 1,
+    "createdAt": "2026-05-27T23:05:20.980Z"
+  },
+  {
+    "id": "1779923120980-75agh41",
+    "name": "Global Arts Identity",
+    "type": "global",
+    "tags": [
+      "international",
+      "diaspora",
+      "multicultural",
+      "cross-cultural",
+      "global"
+    ],
+    "description": "Auto-suggested: International and cross-cultural artistic identity.",
+    "weight": 0.8,
+    "createdAt": "2026-05-27T23:05:20.980Z"
   }
 ]

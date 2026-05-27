@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { readCollection, writeCollection, generateId } from "../lib/storage";
+import { runAnalysis } from "../lib/algorithm";
 import type { EcosystemResource } from "../lib/algorithm/types";
 
 const router: IRouter = Router();
@@ -15,7 +16,9 @@ router.post("/ecosystem", async (req, res): Promise<void> => {
     res.status(400).json({ error: "name is required" });
     return;
   }
-  const validTypes = ["funding", "partner", "venue", "service", "tool", "network", "event", "organization"];
+  const validTypes = [
+    "funding", "partner", "venue", "service", "tool", "network", "event", "organization",
+  ];
   if (!body.type || !validTypes.includes(body.type as string)) {
     res.status(400).json({ error: `type must be one of: ${validTypes.join(", ")}` });
     return;
@@ -38,8 +41,10 @@ router.post("/ecosystem", async (req, res): Promise<void> => {
 
   items.push(item);
   writeCollection("ecosystem", items);
-  req.log.info({ id: item.id }, "Ecosystem resource created");
-  res.status(201).json(item);
+  req.log.info({ id: item.id }, "Ecosystem resource created — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.status(201).json({ resource: item, analysis });
 });
 
 router.get("/ecosystem/:id", async (req, res): Promise<void> => {
@@ -64,7 +69,9 @@ router.patch("/ecosystem/:id", async (req, res): Promise<void> => {
 
   const body = req.body as Record<string, unknown>;
   const existing = items[idx];
-  const validTypes = ["funding", "partner", "venue", "service", "tool", "network", "event", "organization"];
+  const validTypes = [
+    "funding", "partner", "venue", "service", "tool", "network", "event", "organization",
+  ];
 
   const updated: EcosystemResource = {
     ...existing,
@@ -75,30 +82,26 @@ router.patch("/ecosystem/:id", async (req, res): Promise<void> => {
         : existing.type,
     description:
       body.description !== undefined
-        ? typeof body.description === "string"
-          ? body.description
-          : null
+        ? typeof body.description === "string" ? body.description : null
         : existing.description,
     url:
       body.url !== undefined
-        ? typeof body.url === "string"
-          ? body.url
-          : null
+        ? typeof body.url === "string" ? body.url : null
         : existing.url,
     tags: Array.isArray(body.tags) ? (body.tags as string[]) : existing.tags,
     sector: Array.isArray(body.sector) ? (body.sector as string[]) : existing.sector,
     region:
       body.region !== undefined
-        ? typeof body.region === "string"
-          ? body.region
-          : null
+        ? typeof body.region === "string" ? body.region : null
         : existing.region,
   };
 
   items[idx] = updated;
   writeCollection("ecosystem", items);
-  req.log.info({ id }, "Ecosystem resource updated");
-  res.json(updated);
+  req.log.info({ id }, "Ecosystem resource updated — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.json({ resource: updated, analysis });
 });
 
 router.delete("/ecosystem/:id", async (req, res): Promise<void> => {
@@ -111,7 +114,9 @@ router.delete("/ecosystem/:id", async (req, res): Promise<void> => {
   }
   items.splice(idx, 1);
   writeCollection("ecosystem", items);
-  req.log.info({ id }, "Ecosystem resource deleted");
+  req.log.info({ id }, "Ecosystem resource deleted — triggering analysis");
+
+  runAnalysis();
   res.sendStatus(204);
 });
 

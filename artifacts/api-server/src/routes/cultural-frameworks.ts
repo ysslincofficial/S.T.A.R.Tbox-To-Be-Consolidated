@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { readCollection, writeCollection, generateId } from "../lib/storage";
+import { runAnalysis } from "../lib/algorithm";
 import type { CulturalFramework } from "../lib/algorithm/types";
 
 const router: IRouter = Router();
@@ -35,8 +36,10 @@ router.post("/cultural-frameworks", async (req, res): Promise<void> => {
 
   items.push(item);
   writeCollection("cultural-frameworks", items);
-  req.log.info({ id: item.id }, "Cultural framework created");
-  res.status(201).json(item);
+  req.log.info({ id: item.id }, "Cultural framework created — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.status(201).json({ framework: item, analysis });
 });
 
 router.get("/cultural-frameworks/:id", async (req, res): Promise<void> => {
@@ -68,17 +71,17 @@ router.patch("/cultural-frameworks/:id", async (req, res): Promise<void> => {
     tags: Array.isArray(body.tags) ? (body.tags as string[]) : existing.tags,
     description:
       body.description !== undefined
-        ? typeof body.description === "string"
-          ? body.description
-          : null
+        ? typeof body.description === "string" ? body.description : null
         : existing.description,
     weight: typeof body.weight === "number" ? body.weight : existing.weight,
   };
 
   items[idx] = updated;
   writeCollection("cultural-frameworks", items);
-  req.log.info({ id }, "Cultural framework updated");
-  res.json(updated);
+  req.log.info({ id }, "Cultural framework updated — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.json({ framework: updated, analysis });
 });
 
 router.delete("/cultural-frameworks/:id", async (req, res): Promise<void> => {
@@ -91,7 +94,9 @@ router.delete("/cultural-frameworks/:id", async (req, res): Promise<void> => {
   }
   items.splice(idx, 1);
   writeCollection("cultural-frameworks", items);
-  req.log.info({ id }, "Cultural framework deleted");
+  req.log.info({ id }, "Cultural framework deleted — triggering analysis");
+
+  runAnalysis();
   res.sendStatus(204);
 });
 

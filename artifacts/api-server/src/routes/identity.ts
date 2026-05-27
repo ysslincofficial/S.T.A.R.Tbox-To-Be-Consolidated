@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { readSingleton, writeSingleton, generateId } from "../lib/storage";
+import { runAnalysis } from "../lib/algorithm";
 import type { Identity } from "../lib/algorithm/types";
 
 const router: IRouter = Router();
@@ -37,8 +38,10 @@ router.put("/identity", async (req, res): Promise<void> => {
   };
 
   writeSingleton("identity", identity);
-  req.log.info({ id: identity.id }, "Identity upserted");
-  res.json(identity);
+  req.log.info({ id: identity.id }, "Identity upserted — triggering analysis");
+
+  const analysis = runAnalysis();
+  res.json({ identity, analysis });
 });
 
 export default router;

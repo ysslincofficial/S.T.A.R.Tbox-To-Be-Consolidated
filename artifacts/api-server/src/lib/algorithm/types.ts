@@ -186,6 +186,63 @@ export interface EcosystemResource {
   createdAt: string;
 }
 
+// ---------------------------------------------------------------------------
+// Layer 2 — AI Analysis
+// ---------------------------------------------------------------------------
+
+export interface AIArchetypeMatch {
+  name: string;
+  description: string;
+  relevance: string;
+}
+
+export interface AIRecommendation {
+  title: string;
+  rationale: string;
+  actions: string[];
+  category: Dimension;
+  priority: "high" | "medium" | "low";
+}
+
+export interface AISuggestedFramework {
+  name: string;
+  type: CulturalFramework["type"];
+  tags: string[];
+  description: string;
+  rationale: string;
+}
+
+export interface AISuggestedResource {
+  name: string;
+  type: EcosystemResource["type"];
+  description: string;
+  tags: string[];
+  rationale: string;
+}
+
+export interface AIAnalysisReport {
+  id: string;
+  // Interpretive findings built on top of the algorithmic layer
+  findings: {
+    summary: string;
+    dimensionInterpretations: Partial<Record<Dimension, string>>;
+    patternInsights: string[];
+    archetypeMatches: AIArchetypeMatch[];
+    crossDimensionalThemes: string[];
+  };
+  // Actions that write back into the system for the next algorithmic cycle
+  actions: {
+    recommendations: AIRecommendation[];
+    suggestedFrameworks: AISuggestedFramework[];
+    suggestedResources: AISuggestedResource[];
+  };
+  // Metadata
+  basedOnAnalyzedAt: string;
+  model: string;
+  status: "placeholder" | "generated" | "error";
+  generatedAt: string;
+}
+
 export interface AlgorithmInputs {
   identity: Identity | null;
   frameworks: CulturalFramework[];

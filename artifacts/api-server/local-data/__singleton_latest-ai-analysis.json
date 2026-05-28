@@ -1,0 +1,37 @@
+{
+  "id": "1779930330781-hyuzd5t",
+  "findings": {
+    "summary": "[Placeholder] This profile shows strength in business and community and cultural and regional and creative. Full AI interpretation will appear here once Mistral is connected.",
+    "dimensionInterpretations": {
+      "business": "[Placeholder] business is strong — AI interpretation will appear here once Mistral is connected.",
+      "community": "[Placeholder] community is strong — AI interpretation will appear here once Mistral is connected.",
+      "cultural": "[Placeholder] cultural is strong — AI interpretation will appear here once Mistral is connected.",
+      "regional": "[Placeholder] regional is strong — AI interpretation will appear here once Mistral is connected.",
+      "creative": "[Placeholder] creative is strong — AI interpretation will appear here once Mistral is connected."
+    },
+    "patternInsights": [
+      "[Placeholder] Top recurring themes: awardee events, creative capital, capital awardees, innovative works, artistic freedom.",
+      "[Placeholder] Cross-source pattern analysis will appear here.",
+      "[Placeholder] Behavioral engagement pattern will appear here."
+    ],
+    "archetypeMatches": [
+      {
+        "name": "[Placeholder] Archetype",
+        "description": "AI-matched archetype from international frameworks will appear here.",
+        "relevance": "Relevance explanation will appear here once Mistral is connected."
+      }
+    ],
+    "crossDimensionalThemes": [
+      "[Placeholder] Cross-dimensional themes will be identified by the AI layer."
+    ]
+  },
+  "actions": {
+    "recommendations": [],
+    "suggestedFrameworks": [],
+    "suggestedResources": []
+  },
+  "basedOnAnalyzedAt": "2026-05-28T00:55:28.207Z",
+  "model": "placeholder",
+  "status": "placeholder",
+  "generatedAt": "2026-05-28T01:05:30.780Z"
+}

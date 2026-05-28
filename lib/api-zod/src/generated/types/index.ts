@@ -6,8 +6,6 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export * from './aiAnalysisResult';
-export * from './aiAnalysisResultStatus';
 export * from './analysisResult';
 export * from './brainstormItem';
 export * from './brainstormItemInput';
@@ -42,14 +40,7 @@ export * from './integrationInputType';
 export * from './integrationStatus';
 export * from './integrationType';
 export * from './integrationUpdate';
-export * from './inventoryItemEntry';
-export * from './inventoryItemEntryItem';
-export * from './inventoryItemsResponse';
-export * from './inventoryRound';
-export * from './inventoryRoundCollections';
-export * from './inventoryRoundsResponse';
 export * from './inventorySummary';
-export * from './listInventoryItemsParams';
 export * from './recommendation';
 export * from './recommendationCategory';
 export * from './recommendationInput';
@@ -59,8 +50,3 @@ export * from './recommendationPriority';
 export * from './recommendationSource';
 export * from './recommendationStatus';
 export * from './recommendationUpdate';
-export * from './searchItemsMode';
-export * from './searchItemsParams';
-export * from './searchResponse';
-export * from './searchResultItem';
-export * from './searchResultItemItem';

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Workspace"
+version = "1.0.0"
+id = "artifacts/workspace-ui"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24206
+
+[services.development]
+run = "pnpm --filter @workspace/workspace-ui run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/workspace-ui", "run", "build" ]
+publicDir = "artifacts/workspace-ui/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24206"
+BASE_PATH = "/"

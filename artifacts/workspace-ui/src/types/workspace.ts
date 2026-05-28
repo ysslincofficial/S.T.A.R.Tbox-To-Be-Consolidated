@@ -62,11 +62,9 @@ export const PANELS: PanelConfig[] = [
     label: "Integrations",
     Icon: Plug,
     cards: [
-      { id: "rss", label: "RSS Feeds" },
-      { id: "apis", label: "APIs" },
-      { id: "databases", label: "Databases" },
-      { id: "webhooks", label: "Webhooks" },
-      { id: "monitors", label: "Monitors" },
+      { id: "url-scraper", label: "URL Scraper" },
+      { id: "api-keys", label: "API Keys" },
+      { id: "database", label: "Database" },
     ],
   },
   {
@@ -74,11 +72,8 @@ export const PANELS: PanelConfig[] = [
     label: "Brainstorm",
     Icon: Lightbulb,
     cards: [
-      { id: "ideas", label: "Ideas" },
-      { id: "concepts", label: "Concepts" },
-      { id: "actions", label: "Actions" },
-      { id: "inspiration", label: "Inspiration" },
       { id: "notes", label: "Notes" },
+      { id: "file-upload", label: "File Upload" },
     ],
   },
   {

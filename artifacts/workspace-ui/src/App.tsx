@@ -6,14 +6,17 @@ export default function App() {
   const [openPanels, setOpenPanels] = useState<PanelId[]>([]);
   const [selectedPanel, setSelectedPanel] = useState<PanelId | null>(null);
 
-  const handleLaunch = useCallback((id: PanelId) => {
-    if (openPanels.includes(id)) {
-      setSelectedPanel(id);
-    } else {
-      setOpenPanels((prev) => [...prev, id]);
-      setSelectedPanel(id);
-    }
-  }, [openPanels]);
+  const handleLaunch = useCallback(
+    (id: PanelId) => {
+      if (openPanels.includes(id)) {
+        setSelectedPanel(id);
+      } else {
+        setOpenPanels((prev) => [...prev, id]);
+        setSelectedPanel(id);
+      }
+    },
+    [openPanels]
+  );
 
   const handleClose = useCallback((id: PanelId) => {
     setOpenPanels((prev) => {
@@ -27,18 +30,27 @@ export default function App() {
   }, []);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100vh", width: "100vw", background: "#fff", overflow: "hidden" }}>
-      {/* Top Bar */}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100vh",
+        width: "100vw",
+        background: "#ffffff",
+        overflow: "hidden",
+        fontFamily: "Inter, system-ui, sans-serif",
+      }}
+    >
+      {/* ── Top bar: white background, independent black circles ── */}
       <div
         style={{
-          height: 72,
-          background: "hsl(220 20% 8%)",
-          borderBottom: "1px solid hsl(220 15% 16%)",
+          background: "#ffffff",
+          borderBottom: "1px solid #e5e5e5",
+          padding: "14px 24px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: 8,
-          paddingInline: 16,
+          gap: 20,
           flexShrink: 0,
         }}
       >
@@ -52,46 +64,41 @@ export default function App() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: 5,
-                background: "transparent",
+                gap: 6,
+                background: "none",
                 border: "none",
                 cursor: "pointer",
-                padding: "4px 6px",
-                borderRadius: 6,
+                padding: 0,
               }}
-              title={label}
             >
+              {/* The solid black circle */}
               <div
                 style={{
-                  width: 36,
-                  height: 36,
+                  width: 44,
+                  height: 44,
                   borderRadius: "50%",
-                  background: isOpen ? "hsl(0 0% 100%)" : "hsl(220 20% 8%)",
-                  border: isOpen
-                    ? "2px solid hsl(217 91% 60%)"
-                    : "2px solid hsl(220 10% 32%)",
+                  background: "#111111",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  transition: "all 0.15s ease",
-                  boxShadow: isOpen ? "0 0 0 3px hsl(217 91% 60% / 0.2)" : "none",
+                  boxShadow: isOpen
+                    ? "0 0 0 3px #111111, 0 0 0 5px #ffffff, 0 0 0 7px #111111"
+                    : "0 1px 4px rgba(0,0,0,0.18)",
+                  transition: "box-shadow 0.15s ease",
+                  flexShrink: 0,
                 }}
               >
-                <Icon
-                  size={16}
-                  color={isOpen ? "hsl(220 20% 8%)" : "hsl(0 0% 75%)"}
-                  strokeWidth={1.8}
-                />
+                <Icon size={18} color="#ffffff" strokeWidth={1.8} />
               </div>
+              {/* Label */}
               <span
                 style={{
                   fontSize: 9,
-                  fontWeight: 500,
-                  letterSpacing: "0.04em",
+                  fontWeight: 600,
+                  letterSpacing: "0.06em",
                   textTransform: "uppercase",
-                  color: isOpen ? "hsl(0 0% 95%)" : "hsl(220 10% 50%)",
+                  color: isOpen ? "#111111" : "#888888",
                   whiteSpace: "nowrap",
-                  lineHeight: 1,
                   transition: "color 0.15s ease",
                 }}
               >
@@ -102,65 +109,75 @@ export default function App() {
         })}
       </div>
 
-      {/* Workspace */}
+      {/* ── Workspace: independent white area ── */}
       <div
         style={{
           flex: 1,
-          display: "flex",
-          flexDirection: "row",
+          background: "#f0f0f0",
+          padding: 16,
           overflow: "hidden",
-          background: openPanels.length === 0 ? "hsl(220 14% 96%)" : "hsl(220 14% 90%)",
         }}
         onClick={() => setSelectedPanel(null)}
       >
-        {openPanels.length === 0 ? (
-          <div
-            style={{
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 12,
-              userSelect: "none",
-            }}
-          >
+        {/* The actual workspace container */}
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            background: "#ffffff",
+            border: "1px solid #d8d8d8",
+            borderRadius: 6,
+            overflow: "hidden",
+            display: "flex",
+            flexDirection: "row",
+            boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+          }}
+        >
+          {openPanels.length === 0 ? (
             <div
               style={{
-                width: 48,
-                height: 48,
-                borderRadius: "50%",
-                background: "hsl(220 14% 88%)",
+                flex: 1,
                 display: "flex",
+                flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
+                gap: 10,
+                userSelect: "none",
               }}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="hsl(220 10% 55%)" strokeWidth="1.5">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#cccccc"
+                strokeWidth="1.5"
+              >
                 <rect x="3" y="3" width="7" height="7" rx="1" />
                 <rect x="14" y="3" width="7" height="7" rx="1" />
                 <rect x="3" y="14" width="7" height="7" rx="1" />
                 <rect x="14" y="14" width="7" height="7" rx="1" />
               </svg>
+              <span style={{ fontSize: 13, color: "#bbbbbb" }}>
+                Open a panel to get started
+              </span>
             </div>
-            <p style={{ fontSize: 13, color: "hsl(220 10% 55%)", margin: 0 }}>
-              Select a panel above to open it
-            </p>
-          </div>
-        ) : (
-          openPanels.map((id) => {
-            const panel = PANELS.find((p) => p.id === id)!;
-            return (
-              <TileWindow
-                key={id}
-                panel={panel}
-                isSelected={selectedPanel === id}
-                onSelect={() => setSelectedPanel(id)}
-                onClose={() => handleClose(id)}
-              />
-            );
-          })
-        )}
+          ) : (
+            openPanels.map((id, idx) => {
+              const panel = PANELS.find((p) => p.id === id)!;
+              return (
+                <TileWindow
+                  key={id}
+                  panel={panel}
+                  isSelected={selectedPanel === id}
+                  isLast={idx === openPanels.length - 1}
+                  onSelect={() => setSelectedPanel(id)}
+                  onClose={() => handleClose(id)}
+                />
+              );
+            })
+          )}
+        </div>
       </div>
     </div>
   );

@@ -7,11 +7,10 @@
  *   2. Actions — structured outputs that write back into the system as inputs
  *      for the next algorithmic cycle (closing the loop)
  *
- * The Mistral API call is scaffolded but not yet active. The placeholder
- * returns a structured stub so the full pipeline and feedback loop can be
- * tested before the AI integration goes live.
- *
- * To activate: replace the placeholder block with the Mistral call.
+ * NOTE: This module is COMPLETELY SEPARATE from the algorithmic Layer 1.
+ * Layer 1 (algorithm/) runs deterministically with no AI dependency.
+ * Layer 2 (this file) only runs when explicitly triggered via POST /api/analyze/ai
+ * and requires a valid Mistral API key to be passed in the request.
  */
 
 import { generateId } from "../storage";
@@ -30,10 +29,12 @@ import type {
 
 function buildPrompt(analysis: AnalysisResult): string {
   const { scores, insights, summary, gaps, strengths } = analysis;
-  const identity = null; // identity is embedded in summary and scores
 
   const scoreSummary = scores
-    .map((s) => `  ${s.dimension}: ${s.level} (normalized ${s.normalizedScore}) — tags: ${s.contributingTags.slice(0, 5).join(", ")}`)
+    .map(
+      (s) =>
+        `  ${s.dimension}: ${s.level} (normalized ${s.normalizedScore}) — tags: ${s.contributingTags.slice(0, 5).join(", ")}`,
+    )
     .join("\n");
 
   const tagCloud = insights.allTags
@@ -102,41 +103,46 @@ Produce a JSON response with this exact structure:
 }
 
 // ---------------------------------------------------------------------------
-// Mistral call — PLACEHOLDER (replace this block to activate)
+// Mistral API call — active when an apiKey is provided
 // ---------------------------------------------------------------------------
 
-async function callAI(prompt: string): Promise<{
-  findings: AIAnalysisReport["findings"];
-  actions: AIAnalysisReport["actions"];
-} | null> {
-  // =========================================================================
-  // TODO: Replace this placeholder with the Mistral API call.
-  //
-  // Example structure (once Mistral integration is connected):
-  //
-  // const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
-  //   method: "POST",
-  //   headers: {
-  //     "Authorization": `Bearer ${process.env.MISTRAL_API_KEY}`,
-  //     "Content-Type": "application/json",
-  //   },
-  //   body: JSON.stringify({
-  //     model: "mistral-large-latest",
-  //     messages: [{ role: "user", content: prompt }],
-  //     response_format: { type: "json_object" },
-  //   }),
-  // });
-  // const data = await response.json();
-  // return JSON.parse(data.choices[0].message.content);
-  // =========================================================================
+async function callMistral(
+  prompt: string,
+  apiKey: string,
+): Promise<{ findings: AIAnalysisReport["findings"]; actions: AIAnalysisReport["actions"] } | null> {
+  const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: "mistral-large-latest",
+      messages: [{ role: "user", content: prompt }],
+      response_format: { type: "json_object" },
+    }),
+  });
 
-  // Placeholder — returns null so the caller knows AI is not yet active
-  void prompt;
-  return null;
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Mistral API error ${response.status}: ${errorText}`);
+  }
+
+  const data = (await response.json()) as {
+    choices: { message: { content: string } }[];
+  };
+
+  const content = data.choices?.[0]?.message?.content;
+  if (!content) throw new Error("Mistral returned empty content");
+
+  return JSON.parse(content) as {
+    findings: AIAnalysisReport["findings"];
+    actions: AIAnalysisReport["actions"];
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Placeholder report — returned when AI is not yet connected
+// Placeholder report — returned when no API key is provided
 // ---------------------------------------------------------------------------
 
 function buildPlaceholderReport(analysis: AnalysisResult): {
@@ -150,12 +156,12 @@ function buildPlaceholderReport(analysis: AnalysisResult): {
   const dimensionInterpretations: Partial<Record<Dimension, string>> = {};
   for (const score of analysis.scores) {
     dimensionInterpretations[score.dimension] =
-      `[Placeholder] ${score.dimension} is ${score.level} — AI interpretation will appear here once Mistral is connected.`;
+      `[Placeholder] ${score.dimension} is ${score.level} — AI interpretation will appear here once a Mistral API key is provided.`;
   }
 
   return {
     findings: {
-      summary: `[Placeholder] This profile shows ${strong.length > 0 ? `strength in ${strong.join(" and ")}` : "an early-stage project across all dimensions"}${gaps.length > 0 ? `, with gaps in ${gaps.join(", ")}` : ""}. Full AI interpretation will appear here once Mistral is connected.`,
+      summary: `[Placeholder] This profile shows ${strong.length > 0 ? `strength in ${strong.join(" and ")}` : "an early-stage project across all dimensions"}${gaps.length > 0 ? `, with gaps in ${gaps.join(", ")}` : ""}. Provide a Mistral API key and click Submit to generate a full AI report.`,
       dimensionInterpretations,
       patternInsights: [
         `[Placeholder] Top recurring themes: ${topTags.join(", ")}.`,
@@ -166,7 +172,7 @@ function buildPlaceholderReport(analysis: AnalysisResult): {
         {
           name: "[Placeholder] Archetype",
           description: "AI-matched archetype from international frameworks will appear here.",
-          relevance: "Relevance explanation will appear here once Mistral is connected.",
+          relevance: "Relevance explanation will appear here once a Mistral API key is provided.",
         },
       ],
       crossDimensionalThemes: [
@@ -183,25 +189,33 @@ function buildPlaceholderReport(analysis: AnalysisResult): {
 
 // ---------------------------------------------------------------------------
 // Main entry point
+// apiKey — optional Mistral API key. If omitted, returns a placeholder report.
 // ---------------------------------------------------------------------------
 
-export async function runAIAnalysis(analysis: AnalysisResult): Promise<AIAnalysisReport> {
+export async function runAIAnalysis(
+  analysis: AnalysisResult,
+  apiKey?: string,
+): Promise<AIAnalysisReport> {
   const now = new Date().toISOString();
   const prompt = buildPrompt(analysis);
 
-  let aiResult = await callAI(prompt);
-  const isPlaceholder = aiResult === null;
+  let aiResult: { findings: AIAnalysisReport["findings"]; actions: AIAnalysisReport["actions"] } | null = null;
+  let isPlaceholder = false;
 
-  if (isPlaceholder) {
+  if (apiKey?.trim()) {
+    // Live Mistral call
+    aiResult = await callMistral(prompt, apiKey.trim());
+  } else {
+    isPlaceholder = true;
     aiResult = buildPlaceholderReport(analysis);
   }
 
   return {
     id: generateId(),
-    findings: aiResult.findings,
-    actions: aiResult.actions,
+    findings: aiResult!.findings,
+    actions: aiResult!.actions,
     basedOnAnalyzedAt: analysis.analyzedAt,
-    model: isPlaceholder ? "placeholder" : "mistral-large",
+    model: isPlaceholder ? "placeholder" : "mistral-large-latest",
     status: isPlaceholder ? "placeholder" : "generated",
     generatedAt: now,
   };

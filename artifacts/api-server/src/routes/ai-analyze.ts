@@ -1,10 +1,14 @@
 /**
  * Layer 2 — AI Analysis routes
  *
+ * This is DISTINCT from the algorithmic Layer 1 (/api/analyze).
+ * Layer 1 runs deterministically (no AI). Layer 2 sends the algorithmic
+ * result to Mistral for deep interpretation.
+ *
  * POST /api/analyze/ai
- *   User-triggered. Reads the current algorithmic result (Layer 1),
- *   sends it to the AI for deep interpretation, writes the AI-sourced
- *   actions back into the system, and returns the full report.
+ *   Body: { apiKey?: string }
+ *   Requires Layer 1 to have run first (POST /api/analyze).
+ *   If apiKey is omitted, returns a structured placeholder report.
  *
  * GET /api/analyze/ai/latest
  *   Returns the most recent AI report without re-running.
@@ -30,20 +34,24 @@ import type {
 const router: IRouter = Router();
 
 // ---------------------------------------------------------------------------
-// POST /api/analyze/ai — trigger the AI layer
+// POST /api/analyze/ai — trigger the AI layer (Layer 2)
+// Body: { apiKey?: string }  — Mistral API key (optional; returns placeholder if omitted)
 // ---------------------------------------------------------------------------
 router.post("/analyze/ai", async (req, res): Promise<void> => {
   const algorithmicResult = getLatestAnalysis();
 
   if (!algorithmicResult) {
     res.status(400).json({
-      error: "No algorithmic analysis found. Run POST /api/analyze first.",
+      error:
+        "No algorithmic analysis found. Run POST /api/analyze first (this happens automatically when you click Submit).",
     });
     return;
   }
 
+  const apiKey = typeof req.body?.apiKey === "string" ? req.body.apiKey : undefined;
+
   try {
-    const report = await runAIAnalysis(algorithmicResult);
+    const report = await runAIAnalysis(algorithmicResult, apiKey);
 
     // -----------------------------------------------------------------------
     // Feedback loop — write AI actions back into the system
@@ -54,8 +62,7 @@ router.post("/analyze/ai", async (req, res): Promise<void> => {
     // 1. AI-sourced recommendations
     if (report.actions.recommendations.length > 0) {
       const existing = readCollection<Recommendation>("recommendations");
-      // Remove previous AI-sourced recs to avoid accumulation
-      const withoutPrevAI = existing.filter((r) => r.source !== "ai" as any);
+      const withoutPrevAI = existing.filter((r) => r.source !== ("ai" as any));
       const newRecs: Recommendation[] = report.actions.recommendations.map((r) => ({
         id: generateId(),
         title: r.title,
@@ -89,7 +96,10 @@ router.post("/analyze/ai", async (req, res): Promise<void> => {
           createdAt: now,
         }));
       if (newFrameworks.length > 0) {
-        writeCollection<CulturalFramework>("cultural-frameworks", [...existing, ...newFrameworks]);
+        writeCollection<CulturalFramework>("cultural-frameworks", [
+          ...existing,
+          ...newFrameworks,
+        ]);
       }
     }
 
@@ -119,9 +129,15 @@ router.post("/analyze/ai", async (req, res): Promise<void> => {
     // Persist the report
     writeSingleton<AIAnalysisReport>("latest-ai-analysis", report);
 
-    res.json(report);
+    res.json({ ...report, usedApiKey: !!apiKey });
   } catch (err) {
-    res.status(500).json({ error: "AI analysis failed", detail: String(err) });
+    const message = String(err);
+    const isBadKey =
+      message.includes("401") || message.includes("403") || message.includes("Unauthorized");
+    res.status(isBadKey ? 401 : 500).json({
+      error: isBadKey ? "Invalid Mistral API key" : "AI analysis failed",
+      detail: message,
+    });
   }
 });
 

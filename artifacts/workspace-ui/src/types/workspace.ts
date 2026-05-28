@@ -116,12 +116,6 @@ export const PANELS: PanelConfig[] = [
     id: "inventory",
     label: "Inventory",
     Icon: Archive,
-    cards: [
-      { id: "overview", label: "Overview" },
-      { id: "brainstorm", label: "Brainstorm" },
-      { id: "integrations", label: "Integrations" },
-      { id: "frameworks", label: "Frameworks" },
-      { id: "ecosystem", label: "Ecosystem" },
-    ],
+    cards: [],
   },
 ];

@@ -4,11 +4,9 @@ import {
   LayoutGrid,
   Puzzle,
   Lightbulb,
-  FlaskConical,
   Gauge,
   Globe,
   Sparkles,
-  Store,
   Archive,
 } from "lucide-react";
 import type { SectionId } from "./index";
@@ -18,11 +16,9 @@ const SECTIONS: Array<{ id: SectionId; label: string; icon: React.ElementType }>
   { id: "framework", label: "Framework", icon: LayoutGrid },
   { id: "integrations", label: "Integrations", icon: Puzzle },
   { id: "brainstorm", label: "Brainstorm", icon: Lightbulb },
-  { id: "synthesize", label: "Synthesize", icon: FlaskConical },
   { id: "optimization", label: "Optimization", icon: Gauge },
   { id: "ecosystem", label: "Ecosystem", icon: Globe },
   { id: "recommendations", label: "Recommendations", icon: Sparkles },
-  { id: "marketplace", label: "Marketplace", icon: Store },
   { id: "inventory", label: "Inventory", icon: Archive },
 ];
 

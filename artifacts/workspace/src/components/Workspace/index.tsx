@@ -6,11 +6,9 @@ import { IdentityWindow } from "./windows/IdentityWindow";
 import { FrameworkWindow } from "./windows/FrameworkWindow";
 import { IntegrationsWindow } from "./windows/IntegrationsWindow";
 import { BrainstormWindow } from "./windows/BrainstormWindow";
-import { SynthesizeWindow } from "./windows/SynthesizeWindow";
 import { OptimizationWindow } from "./windows/OptimizationWindow";
 import { EcosystemWindow } from "./windows/EcosystemWindow";
 import { RecommendationsWindow } from "./windows/RecommendationsWindow";
-import { MarketplaceWindow } from "./windows/MarketplaceWindow";
 import { InventoryWindow } from "./windows/InventoryWindow";
 
 export type SectionId =
@@ -18,11 +16,9 @@ export type SectionId =
   | "framework"
   | "integrations"
   | "brainstorm"
-  | "synthesize"
   | "optimization"
   | "ecosystem"
   | "recommendations"
-  | "marketplace"
   | "inventory";
 
 export interface SectionWindowProps {
@@ -36,11 +32,9 @@ const WINDOW_COMPONENTS: Record<SectionId, React.ComponentType<SectionWindowProp
   framework: FrameworkWindow,
   integrations: IntegrationsWindow,
   brainstorm: BrainstormWindow,
-  synthesize: SynthesizeWindow,
   optimization: OptimizationWindow,
   ecosystem: EcosystemWindow,
   recommendations: RecommendationsWindow,
-  marketplace: MarketplaceWindow,
   inventory: InventoryWindow,
 };
 

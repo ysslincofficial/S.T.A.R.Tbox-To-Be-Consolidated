@@ -36,14 +36,31 @@ export function runAnalysis(): AnalysisResult {
   const brainstorm = readCollection<BrainstormItem>("brainstorm");
   const integrations = readCollection<Integration>("integrations");
 
-  // Step 1: Auto-build identity from the two input points
+  // Step 1: Auto-build identity — preserve manually-set fields if present
   const existingIdentity = readSingleton<Identity>("identity");
-  const identity = buildIdentityFromContent(
+  const autoIdentity = buildIdentityFromContent(
     brainstorm,
     integrations,
     existingIdentity?.id,
     existingIdentity?.createdAt,
   );
+
+  // Detect if identity was manually set (name doesn't match auto-generated patterns)
+  const autoPatterns = ["Project Profile", "No inputs yet"];
+  const isManuallySet = existingIdentity !== null &&
+    !autoPatterns.some((p) => existingIdentity.name.includes(p));
+
+  const identity: Identity = isManuallySet
+    ? {
+        ...autoIdentity,
+        // Preserve user-set fields
+        name: existingIdentity!.name,
+        role: existingIdentity!.role,
+        sector: existingIdentity!.sector ?? autoIdentity.sector,
+        region: existingIdentity!.region ?? autoIdentity.region,
+      }
+    : autoIdentity;
+
   writeSingleton("identity", identity);
 
   // Step 2: Auto-derive cultural frameworks from identity + content
@@ -65,7 +82,7 @@ export function runAnalysis(): AnalysisResult {
   inputs.ecosystem = readCollection<EcosystemResource>("ecosystem");
 
   const gaps = scores
-    .filter((s) => s.level === "absent" || s.level === "weak")
+    .filter((s) => s.level === "absent" || s.level === "weak" || s.level === "moderate")
     .map((s) => s.dimension);
 
   const strengths = scores

@@ -300,7 +300,7 @@ export function autoPopulateEcosystem(
 
     const region = inputs.identity?.region ?? null;
 
-    for (const seed of seeds.slice(0, 1)) {
+    for (const seed of seeds.slice(0, 2)) {
       if (!alreadyExists(existing, seed.name)) {
         existing.push({
           ...seed,

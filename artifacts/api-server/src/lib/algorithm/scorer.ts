@@ -12,45 +12,44 @@ const DIMENSION_KEYWORDS: Record<Dimension, string[]> = {
     "economic", "commerce", "trade", "supply", "demand", "capital", "assets",
   ],
   community: [
-    "community", "nonprofit", "social", "volunteer", "grassroots", "local",
+    "community", "nonprofit", "social impact", "volunteer", "grassroots",
     "neighborhood", "organization", "network", "coalition", "cooperative",
-    "collective", "mutual", "aid", "advocacy", "civic", "public", "people",
-    "residents", "stakeholders", "engagement", "outreach", "partnership",
+    "collective", "mutual aid", "advocacy", "civic", "public", "residents",
+    "stakeholders", "engagement", "outreach", "partnership",
     "inclusion", "equity", "justice", "movement", "campaign", "mobilize",
-    "solidarity", "support", "welfare", "wellbeing", "impact", "service",
-    "nonprofit", "philanthropy", "donation", "grant", "foundation", "trust",
+    "solidarity", "support", "welfare", "wellbeing", "philanthropy",
+    "donation", "grant", "foundation",
   ],
   cultural: [
-    "culture", "art", "music", "heritage", "tradition", "diversity",
+    "culture", "heritage", "tradition", "diversity",
     "ethnic", "global", "international", "identity", "values", "belief",
     "ritual", "practice", "language", "expression", "narrative", "story",
     "mythology", "history", "indigenous", "diaspora", "multicultural",
     "intercultural", "worldview", "perspective", "philosophy", "spirituality",
-    "religion", "ceremony", "festival", "custom", "norm", "cultural",
-    "anthropology", "sociology", "ethnography", "heritage", "museum",
+    "religion", "ceremony", "festival", "custom", "anthropology",
+    "sociology", "ethnography", "museum",
   ],
   regional: [
-    "regional", "local", "neighborhood", "district", "city", "state",
-    "country", "geographic", "place", "location", "territory", "zone",
+    "regional", "neighborhood", "district", "city", "state",
+    "country", "geographic", "place", "location", "territory",
     "area", "urban", "rural", "suburban", "municipality", "borough",
-    "county", "province", "region", "zone", "corridor", "block",
-    "street", "landscape", "ecology", "climate", "geography", "map",
-    "address", "latitude", "longitude", "center", "ward", "precinct",
-    "metropolitan", "downtown", "uptown", "waterfront", "coastline",
+    "county", "province", "corridor",
+    "landscape", "ecology", "climate", "geography",
+    "latitude", "longitude", "ward", "precinct",
+    "metropolitan", "downtown", "waterfront", "coastline",
   ],
   creative: [
-    "design", "creative", "art", "visual", "audio", "video", "film",
+    "design", "creative", "visual", "audio", "video", "film",
     "photography", "writing", "literature", "performance", "theater",
     "dance", "poetry", "illustration", "animation", "media", "content",
-    "storytelling", "craft", "maker", "fabricate", "build", "produce",
-    "create", "innovate", "experiment", "prototype", "concept", "idea",
-    "aesthetic", "style", "composition", "narrative", "expression",
+    "storytelling", "craft", "maker", "fabricate", "produce",
+    "innovate", "experiment", "prototype", "concept",
+    "aesthetic", "style", "composition",
     "installation", "sculpture", "painting", "drawing", "textile",
     "fashion", "architecture", "typography", "branding", "exhibition",
   ],
 };
 
-// Multi-word phrases that score 2x a single keyword match
 const DIMENSION_PHRASES: Record<Dimension, string[]> = {
   business: [
     "business model", "revenue stream", "market research", "go to market",
@@ -131,52 +130,40 @@ const SECTOR_DIMENSION_BOOST: Record<string, Partial<Record<Dimension, number>>>
   journalism:  { community: 1, creative: 1, cultural: 1 },
 };
 
-function tagsToScore(
-  tags: string[],
+function recencyMultiplier(createdAt: string): number {
+  const age = Date.now() - new Date(createdAt).getTime();
+  const days = age / (1000 * 60 * 60 * 24);
+  if (days <= 7) return 1.5;
+  if (days <= 30) return 1.2;
+  if (days <= 90) return 1.0;
+  return 0.85;
+}
+
+function keywordScore(
+  text: string,
+  dim: Dimension,
   weight = 1.0,
-  authorityMultiplier = 1.0,
-): Partial<Record<Dimension, number>> {
-  const scores: Partial<Record<Dimension, number>> = {};
-  const combined = tags.join(" ").toLowerCase();
+): number {
+  const lower = text.toLowerCase();
+  let score = 0;
 
-  for (const dim of ALL_DIMENSIONS) {
-    // Single keyword matches
-    for (const kw of DIMENSION_KEYWORDS[dim]) {
-      if (combined.includes(kw)) {
-        scores[dim] = (scores[dim] ?? 0) + weight * authorityMultiplier;
-      }
-    }
-
-    // Phrase matches (2x single keyword weight)
-    for (const phrase of DIMENSION_PHRASES[dim]) {
-      if (combined.includes(phrase)) {
-        scores[dim] = (scores[dim] ?? 0) + weight * 2 * authorityMultiplier;
-      }
+  for (const kw of DIMENSION_KEYWORDS[dim]) {
+    // Whole-word matching to avoid "art" in "market"
+    const regex = new RegExp(`\\b${kw}\\b`, "i");
+    if (regex.test(lower)) {
+      score += weight;
     }
   }
 
-  return scores;
-}
-
-function mergeDimScores(
-  target: Partial<Record<Dimension, number>>,
-  source: Partial<Record<Dimension, number>>,
-): void {
-  for (const dim of ALL_DIMENSIONS) {
-    if (source[dim] !== undefined) {
-      target[dim] = (target[dim] ?? 0) + source[dim]!;
+  for (const phrase of DIMENSION_PHRASES[dim]) {
+    if (lower.includes(phrase)) {
+      score += weight * 2;
     }
   }
+
+  return score;
 }
 
-function levelFromNormalized(norm: number): DimensionLevel {
-  if (norm >= 0.66) return "strong";
-  if (norm >= 0.33) return "moderate";
-  if (norm > 0) return "weak";
-  return "absent";
-}
-
-// Track per-dimension source type counts for confirmation bonus
 type SourceTracker = Partial<Record<Dimension, Set<string>>>;
 
 function trackSource(tracker: SourceTracker, dim: Dimension, sourceType: string): void {
@@ -186,24 +173,36 @@ function trackSource(tracker: SourceTracker, dim: Dimension, sourceType: string)
 
 export function scoreDimensions(inputs: AlgorithmInputs): DimensionScore[] {
   const raw: Partial<Record<Dimension, number>> = {};
+  const interactionCount: Partial<Record<Dimension, number>> = {};
   const tagMap: Partial<Record<Dimension, Set<string>>> = {};
   const sourceTracker: SourceTracker = {};
 
-  function addTags(dim: Dimension, tags: string[]): void {
-    if (!tagMap[dim]) tagMap[dim] = new Set();
-    for (const t of tags) tagMap[dim]!.add(t);
+  function addScore(dim: Dimension, amount: number): void {
+    raw[dim] = (raw[dim] ?? 0) + amount;
   }
 
-  // --- Identity (auto-built) ---
+  function addInteraction(dim: Dimension): void {
+    interactionCount[dim] = (interactionCount[dim] ?? 0) + 1;
+  }
+
+  function addTag(dim: Dimension, tag: string): void {
+    if (!tagMap[dim]) tagMap[dim] = new Set();
+    tagMap[dim]!.add(tag);
+  }
+
+  // -------------------------------------------------------------------------
+  // Identity — sector boost and region signal
+  // -------------------------------------------------------------------------
   if (inputs.identity) {
     const { sector, goals, strengths, interests, region } = inputs.identity;
-    const allTags = [...goals, ...strengths, ...interests];
-    const tagScores = tagsToScore(allTags, 1.5);
-    mergeDimScores(raw, tagScores);
+    const allText = [...goals, ...strengths, ...interests].join(" ");
+
     for (const dim of ALL_DIMENSIONS) {
-      if (tagScores[dim]) {
-        addTags(dim, allTags);
+      const s = keywordScore(allText, dim, 1.0);
+      if (s > 0) {
+        addScore(dim, s);
         trackSource(sourceTracker, dim, "identity");
+        for (const t of [...goals, ...strengths, ...interests]) addTag(dim, t);
       }
     }
 
@@ -212,152 +211,168 @@ export function scoreDimensions(inputs: AlgorithmInputs): DimensionScore[] {
       const boost = SECTOR_DIMENSION_BOOST[key];
       if (boost) {
         for (const [dim, val] of Object.entries(boost) as [Dimension, number][]) {
-          raw[dim] = (raw[dim] ?? 0) + val;
-          addTags(dim, [sector]);
+          addScore(dim, val);
+          addTag(dim, sector);
           trackSource(sourceTracker, dim, "identity:sector");
-        }
-      } else {
-        const sectorScore = tagsToScore([sector], 1.0);
-        mergeDimScores(raw, sectorScore);
-        for (const dim of ALL_DIMENSIONS) {
-          if (sectorScore[dim]) {
-            addTags(dim, [sector]);
-            trackSource(sourceTracker, dim, "identity:sector");
-          }
         }
       }
     }
 
-    if (region) {
-      raw.regional = (raw.regional ?? 0) + 2;
-      addTags("regional", [region]);
+    if (region && region.toLowerCase() !== "global") {
+      addScore("regional", 2);
+      addTag("regional", region);
       trackSource(sourceTracker, "regional", "identity:region");
     }
   }
 
-  // --- Cultural frameworks (auto-derived) ---
+  // -------------------------------------------------------------------------
+  // Cultural frameworks
+  // -------------------------------------------------------------------------
   for (const fw of inputs.frameworks) {
     const dims = FRAMEWORK_TYPE_DIMENSION[fw.type] ?? [];
     for (const dim of dims) {
-      raw[dim] = (raw[dim] ?? 0) + fw.weight * 2;
-      addTags(dim, [fw.name, ...fw.tags]);
+      addScore(dim, fw.weight * 2);
+      addInteraction(dim);
+      addTag(dim, fw.name);
       trackSource(sourceTracker, dim, `framework:${fw.type}`);
     }
-    const tagScores = tagsToScore(fw.tags, fw.weight);
-    mergeDimScores(raw, tagScores);
+    const tagText = fw.tags.join(" ");
     for (const dim of ALL_DIMENSIONS) {
-      if (tagScores[dim]) {
-        addTags(dim, fw.tags);
+      const s = keywordScore(tagText, dim, fw.weight * 0.5);
+      if (s > 0) {
+        addScore(dim, s);
+        for (const t of fw.tags) addTag(dim, t);
         trackSource(sourceTracker, dim, `framework:${fw.type}`);
       }
     }
   }
 
-  // --- Brainstorm items ---
+  // -------------------------------------------------------------------------
+  // Brainstorm items — explicit dimension tags are the primary interaction signal
+  // -------------------------------------------------------------------------
   for (const item of inputs.brainstorm) {
-    const typeDims = BRAINSTORM_TYPE_DIMENSION[item.type] ?? [];
-    for (const dim of typeDims) {
-      raw[dim] = (raw[dim] ?? 0) + 1;
-      trackSource(sourceTracker, dim, `brainstorm:${item.type}`);
-    }
+    const recency = recencyMultiplier(item.createdAt);
 
-    const tagScores = tagsToScore(item.tags, 1.0);
-    mergeDimScores(raw, tagScores);
-    for (const dim of ALL_DIMENSIONS) {
-      if (tagScores[dim]) {
-        addTags(dim, item.tags);
-        trackSource(sourceTracker, dim, "brainstorm:tags");
-      }
-    }
-
-    // Explicit dimension overrides
-    if (item.dimensions) {
+    // PRIMARY: explicit dimension assignments — this is the direct interaction signal
+    if (item.dimensions && item.dimensions.length > 0) {
       for (const d of item.dimensions) {
         if (ALL_DIMENSIONS.includes(d as Dimension)) {
-          raw[d as Dimension] = (raw[d as Dimension] ?? 0) + 1.5;
-          addTags(d as Dimension, [d]);
-          trackSource(sourceTracker, d as Dimension, "brainstorm:explicit");
+          const dim = d as Dimension;
+          addScore(dim, 4 * recency);   // high weight — user explicitly chose this
+          addInteraction(dim);
+          addTag(dim, d);
+          trackSource(sourceTracker, dim, "brainstorm:explicit");
         }
       }
     }
 
-    // Title words contribute at 0.5x
-    const titleScore = tagsToScore(item.title.split(" "), 0.5);
-    mergeDimScores(raw, titleScore);
-
-    // Content text at 0.3x
-    if (item.content) {
-      const contentScore = tagsToScore(
-        item.content.split(/\s+/).slice(0, 100),
-        0.3,
-      );
-      mergeDimScores(raw, contentScore);
+    // SECONDARY: media type affinity (softer signal)
+    const typeDims = BRAINSTORM_TYPE_DIMENSION[item.type] ?? [];
+    for (const dim of typeDims) {
+      addScore(dim, 0.5 * recency);
+      trackSource(sourceTracker, dim, `brainstorm:${item.type}`);
     }
 
-    // Enrichment-extracted tags (auto-fetched URL content)
-    if (item.enrichment?.extractedTags?.length) {
-      const enrichScore = tagsToScore(item.enrichment.extractedTags, 0.8);
-      mergeDimScores(raw, enrichScore);
+    // SECONDARY: keyword matching on tags (theme discovery)
+    const tagText = item.tags.join(" ");
+    for (const dim of ALL_DIMENSIONS) {
+      const s = keywordScore(tagText, dim, 0.8 * recency);
+      if (s > 0) {
+        addScore(dim, s);
+        for (const t of item.tags) addTag(dim, t);
+        trackSource(sourceTracker, dim, "brainstorm:tags");
+      }
+    }
+
+    // TERTIARY: title keywords (discovery signal, lower weight)
+    for (const dim of ALL_DIMENSIONS) {
+      const s = keywordScore(item.title, dim, 0.4 * recency);
+      if (s > 0) addScore(dim, s);
+    }
+
+    // TERTIARY: content keywords (capped at 200 words)
+    if (item.content) {
+      const contentSample = item.content.split(/\s+/).slice(0, 200).join(" ");
       for (const dim of ALL_DIMENSIONS) {
-        if (enrichScore[dim]) {
-          addTags(dim, item.enrichment.extractedTags);
+        const s = keywordScore(contentSample, dim, 0.2 * recency);
+        if (s > 0) addScore(dim, s);
+      }
+    }
+
+    // Enrichment tags (from URL fetch/RSS)
+    if (item.enrichment?.extractedTags?.length) {
+      const enrichText = item.enrichment.extractedTags.join(" ");
+      for (const dim of ALL_DIMENSIONS) {
+        const s = keywordScore(enrichText, dim, 0.6 * recency);
+        if (s > 0) {
+          addScore(dim, s);
+          for (const t of item.enrichment.extractedTags) addTag(dim, t);
           trackSource(sourceTracker, dim, "brainstorm:enriched");
         }
       }
     }
 
-    // Entity places → regional signal
+    // Entity places → regional
     if (item.enrichment?.entities?.places?.length) {
-      raw.regional = (raw.regional ?? 0) + item.enrichment.entities.places.length * 0.5;
-      addTags("regional", item.enrichment.entities.places);
+      addScore("regional", item.enrichment.entities.places.length * 0.5 * recency);
+      for (const p of item.enrichment.entities.places) addTag("regional", p);
       trackSource(sourceTracker, "regional", "brainstorm:entity-places");
     }
   }
 
-  // --- Integrations ---
+  // -------------------------------------------------------------------------
+  // Integrations — connected sources signal ongoing engagement
+  // -------------------------------------------------------------------------
   for (const integration of inputs.integrations) {
-    const typeDims = INTEGRATION_TYPE_DIMENSION[integration.type] ?? [];
-    const authorityMultiplier = integration.enrichment?.authorityScore ?? 1.0;
-    const freshnessMultiplier = integration.enrichment?.freshnessScore ?? 0.5;
-    const effectiveWeight = authorityMultiplier * (0.5 + freshnessMultiplier * 0.5);
+    const recency = recencyMultiplier(integration.createdAt);
+    const authority = integration.enrichment?.authorityScore ?? 1.0;
+    const freshness = integration.enrichment?.freshnessScore ?? 0.0;
 
+    // Only weight unsynced integrations lightly — they haven't contributed data yet
+    const synced = integration.lastSynced !== null;
+    const effectiveWeight = synced
+      ? authority * (0.5 + freshness * 0.5) * recency
+      : 0.2 * recency;
+
+    const typeDims = INTEGRATION_TYPE_DIMENSION[integration.type] ?? [];
     for (const dim of typeDims) {
-      raw[dim] = (raw[dim] ?? 0) + effectiveWeight;
-      addTags(dim, [integration.type, integration.name]);
+      addScore(dim, effectiveWeight);
+      addInteraction(dim);
+      addTag(dim, integration.type);
       trackSource(sourceTracker, dim, `integration:${integration.type}`);
     }
 
-    const tagScores = tagsToScore(
-      integration.tags ?? [],
-      1.0,
-      authorityMultiplier,
-    );
-    mergeDimScores(raw, tagScores);
-    for (const dim of ALL_DIMENSIONS) {
-      if (tagScores[dim]) {
-        addTags(dim, integration.tags ?? []);
-        trackSource(sourceTracker, dim, `integration:${integration.type}`);
+    if (synced && integration.tags?.length) {
+      const tagText = integration.tags.join(" ");
+      for (const dim of ALL_DIMENSIONS) {
+        const s = keywordScore(tagText, dim, 0.8 * authority * recency);
+        if (s > 0) {
+          addScore(dim, s);
+          for (const t of integration.tags) addTag(dim, t);
+          trackSource(sourceTracker, dim, `integration:tags`);
+        }
       }
     }
 
-    // Entity places → regional signal
     if (integration.enrichment?.entities?.places?.length) {
-      raw.regional = (raw.regional ?? 0) +
-        integration.enrichment.entities.places.length * 0.4 * authorityMultiplier;
-      addTags("regional", integration.enrichment.entities.places);
+      addScore("regional",
+        integration.enrichment.entities.places.length * 0.4 * authority * recency);
+      for (const p of integration.enrichment.entities.places) addTag("regional", p);
       trackSource(sourceTracker, "regional", "integration:entity-places");
     }
 
-    // Categories from RSS/JSON-LD
     if (integration.enrichment?.categories?.length) {
-      const catScore = tagsToScore(integration.enrichment.categories, 0.8);
-      mergeDimScores(raw, catScore);
+      const catText = integration.enrichment.categories.join(" ");
+      for (const dim of ALL_DIMENSIONS) {
+        const s = keywordScore(catText, dim, 0.6 * recency);
+        if (s > 0) addScore(dim, s);
+      }
     }
   }
 
-  // --- Cross-input confirmation bonus ---
-  // If ≥2 independent source types both contribute to the same dimension,
-  // multiply that dimension's score by 1.2 (up to 2 layers)
+  // -------------------------------------------------------------------------
+  // Cross-source confirmation bonus
+  // -------------------------------------------------------------------------
   for (const dim of ALL_DIMENSIONS) {
     const sources = sourceTracker[dim];
     if (sources && sources.size >= 2) {
@@ -366,19 +381,38 @@ export function scoreDimensions(inputs: AlgorithmInputs): DimensionScore[] {
     }
   }
 
+  // -------------------------------------------------------------------------
+  // Determine levels — hybrid of absolute interaction count + relative score
+  // -------------------------------------------------------------------------
   const maxScore = Math.max(1, ...ALL_DIMENSIONS.map((d) => raw[d] ?? 0));
 
   return ALL_DIMENSIONS.map((dim) => {
     const score = raw[dim] ?? 0;
+    const interactions = interactionCount[dim] ?? 0;
     const normalizedScore = score / maxScore;
-    const sources = sourceTracker[dim];
+
+    // Level reflects both interaction count (absolute) and relative score
+    // Absent if no meaningful engagement at all
+    let level: DimensionLevel;
+    if (score === 0 || (interactions === 0 && normalizedScore < 0.1)) {
+      level = "absent";
+    } else if (interactions >= 4 && normalizedScore >= 0.5) {
+      level = "strong";
+    } else if (interactions >= 2 || normalizedScore >= 0.4) {
+      level = "moderate";
+    } else if (interactions >= 1 || normalizedScore >= 0.15) {
+      level = "weak";
+    } else {
+      level = "absent";
+    }
+
     return {
       dimension: dim,
       score: Math.round(score * 100) / 100,
       normalizedScore: Math.round(normalizedScore * 100) / 100,
       contributingTags: Array.from(tagMap[dim] ?? new Set<string>()).slice(0, 12),
-      level: levelFromNormalized(normalizedScore),
-      confirmedByMultipleSources: (sources?.size ?? 0) >= 2,
+      level,
+      confirmedByMultipleSources: (sourceTracker[dim]?.size ?? 0) >= 2,
     };
   });
 }

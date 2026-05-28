@@ -115,9 +115,10 @@ export function computeInsights(
 
   // Coherence = coverage concentrated (high max, few active dims) vs scattered (many active)
   // Perfect coherence = all inputs point to same dim. 0 = completely scattered.
+  const maxDimIdx = dimCounts.indexOf(Math.max(...dimCounts));
   const coherenceRaw = nonZeroDims === 0
     ? 0.5 // no data = neutral
-    : clamp(1 - (nonZeroDims - 1) / 4 * 0.5 + (dimCounts[0] / maxDimCount) * 0.2);
+    : clamp(1 - (nonZeroDims - 1) / 4 * 0.5 + (dimCounts[maxDimIdx] / maxDimCount) * 0.2);
 
   let coherenceLabel: AnalysisInsights["coherenceLabel"];
   if (coherenceRaw >= 0.75) coherenceLabel = "strong";
@@ -278,18 +279,46 @@ export function computeInsights(
   // -------------------------------------------------------------------------
   // Named entity summary (from identity if available)
   // -------------------------------------------------------------------------
-  const namedEntitySummary = {
-    totalPeople: 0,
-    totalOrganizations: 0,
-    totalPlaces: 0,
-    topPlaces: [] as string[],
-    topOrganizations: [] as string[],
-  };
+  const placeFreq = new Map<string, number>();
+  const orgFreq = new Map<string, number>();
+  const peopleFreq = new Map<string, number>();
 
-  if (inputs.identity?.region) {
-    namedEntitySummary.topPlaces = [inputs.identity.region];
-    namedEntitySummary.totalPlaces = 1;
+  for (const item of brainstorm) {
+    for (const p of item.enrichment?.entities?.places ?? []) {
+      placeFreq.set(p, (placeFreq.get(p) ?? 0) + 1);
+    }
+    for (const o of item.enrichment?.entities?.organizations ?? []) {
+      orgFreq.set(o, (orgFreq.get(o) ?? 0) + 1);
+    }
+    for (const pe of item.enrichment?.entities?.people ?? []) {
+      peopleFreq.set(pe, (peopleFreq.get(pe) ?? 0) + 1);
+    }
   }
+  for (const integ of integrations) {
+    for (const p of integ.enrichment?.entities?.places ?? []) {
+      placeFreq.set(p, (placeFreq.get(p) ?? 0) + 1);
+    }
+    for (const o of integ.enrichment?.entities?.organizations ?? []) {
+      orgFreq.set(o, (orgFreq.get(o) ?? 0) + 1);
+    }
+    for (const pe of integ.enrichment?.entities?.people ?? []) {
+      peopleFreq.set(pe, (peopleFreq.get(pe) ?? 0) + 1);
+    }
+  }
+  if (inputs.identity?.region) {
+    placeFreq.set(inputs.identity.region, (placeFreq.get(inputs.identity.region) ?? 0) + 1);
+  }
+
+  const sortedPlaces = [...placeFreq.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p);
+  const sortedOrgs = [...orgFreq.entries()].sort((a, b) => b[1] - a[1]).map(([o]) => o);
+
+  const namedEntitySummary = {
+    totalPeople: peopleFreq.size,
+    totalOrganizations: orgFreq.size,
+    totalPlaces: placeFreq.size,
+    topPlaces: sortedPlaces.slice(0, 5),
+    topOrganizations: sortedOrgs.slice(0, 5),
+  };
 
   return {
     confidence: Math.round(rawConfidence * 100) / 100,

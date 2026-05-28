@@ -173,7 +173,10 @@ function matchEcosystemResources(
       r.type === "partner" && dim === "community"
     );
   });
-  return matched.slice(0, 3).map((r) => r.name);
+  return matched
+    .sort((a, b) => (b.relevanceScore ?? 0) - (a.relevanceScore ?? 0))
+    .slice(0, 3)
+    .map((r) => r.name);
 }
 
 export function generateRecommendations(

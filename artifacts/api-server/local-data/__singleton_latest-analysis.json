@@ -2,8 +2,8 @@
   "scores": [
     {
       "dimension": "business",
-      "score": 33.47,
-      "normalizedScore": 0.45,
+      "score": 37.33,
+      "normalizedScore": 0.57,
       "contributingTags": [
         "written communication",
         "external data integration",
@@ -18,13 +18,13 @@
         "research",
         "artists"
       ],
-      "level": "moderate",
+      "level": "strong",
       "confirmedByMultipleSources": true
     },
     {
       "dimension": "community",
-      "score": 58.59,
-      "normalizedScore": 0.79,
+      "score": 55.65,
+      "normalizedScore": 0.85,
       "contributingTags": [
         "written communication",
         "external data integration",
@@ -44,49 +44,49 @@
     },
     {
       "dimension": "cultural",
-      "score": 59.71,
-      "normalizedScore": 0.8,
+      "score": 36.33,
+      "normalizedScore": 0.55,
       "contributingTags": [
-        "written communication",
-        "external data integration",
-        "community",
-        "awardee events",
-        "creative capital",
-        "capital awardees",
-        "innovative works",
-        "artistic freedom",
-        "individual artists",
-        "prize artists",
         "arts",
-        "Urban Arts Movement"
+        "Urban Arts Movement",
+        "Cultural Community Practice",
+        "Global Arts Identity",
+        "international",
+        "diaspora",
+        "multicultural",
+        "cross-cultural",
+        "global",
+        "music",
+        "community",
+        "local"
       ],
       "level": "strong",
       "confirmedByMultipleSources": true
     },
     {
       "dimension": "regional",
-      "score": 55.44,
-      "normalizedScore": 0.74,
+      "score": 57.96,
+      "normalizedScore": 0.88,
       "contributingTags": [
-        "written communication",
-        "external data integration",
-        "community",
-        "awardee events",
-        "creative capital",
-        "capital awardees",
-        "innovative works",
-        "artistic freedom",
-        "individual artists",
-        "prize artists",
         "Chicago, USA",
-        "urban"
+        "urban",
+        "grassroots",
+        "arts",
+        "community",
+        "local",
+        "Global Arts Identity",
+        "regional",
+        "creative",
+        "visual",
+        "research",
+        "artists"
       ],
       "level": "strong",
       "confirmedByMultipleSources": true
     },
     {
       "dimension": "creative",
-      "score": 74.63,
+      "score": 65.85,
       "normalizedScore": 1,
       "contributingTags": [
         "written communication",
@@ -100,7 +100,7 @@
         "individual artists",
         "prize artists",
         "arts",
-        "urban"
+        "Contemporary Arts Ecosystem"
       ],
       "level": "strong",
       "confirmedByMultipleSources": true
@@ -108,35 +108,13 @@
   ],
   "gaps": [],
   "strengths": [
+    "business",
     "community",
     "cultural",
     "regional",
     "creative"
   ],
-  "recommendations": [
-    {
-      "id": "1779924649319-exa3lcs",
-      "title": "Establish a market positioning framework",
-      "category": "business",
-      "priority": "low",
-      "rationale": "Business is present but has room for growth. Positioning in your market or community context will help focus resources and communicate value effectively.",
-      "actions": [
-        "Conduct a competitive landscape scan",
-        "Write a one-sentence positioning statement",
-        "Identify your top three differentiators",
-        "Validate assumptions with 3-5 potential users or partners"
-      ],
-      "relatedResources": [
-        "National Endowment for the Arts",
-        "Small Business Development Center"
-      ],
-      "status": "pending",
-      "score": 33,
-      "source": "algorithmic",
-      "notes": null,
-      "createdAt": "2026-05-27T23:30:49.319Z"
-    }
-  ],
+  "recommendations": [],
   "designProfile": {
     "fonts": [
       {
@@ -201,13 +179,13 @@
       "Creative industry visual references"
     ],
     "rationale": "Arts sector identity calls for a gallery-inspired palette with strong contrast and expressive typography.",
-    "updatedAt": "2026-05-27T23:30:49.319Z"
+    "updatedAt": "2026-05-28T00:55:28.202Z"
   },
-  "summary": "Analysis based on 17 inputs across 5 dimensions. Strong coverage in: community, cultural, regional, creative. 2 ecosystem resource(s) available to support recommendations.",
+  "summary": "Analysis based on 17 inputs across 5 dimensions. Strong coverage in: business, community, cultural, regional, creative. 2 ecosystem resource(s) available to support recommendations.",
   "insights": {
     "confidence": 0.76,
     "confidenceLabel": "high",
-    "coherence": 0.75,
+    "coherence": 0.95,
     "coherenceLabel": "strong",
     "momentum": 1,
     "momentumLabel": "active",
@@ -236,7 +214,7 @@
           "creative capital"
         ],
         "confirmed": true,
-        "contradicted": false
+        "contradicted": true
       },
       {
         "dimension": "community",
@@ -254,40 +232,40 @@
           "creative capital"
         ],
         "confirmed": true,
-        "contradicted": false
+        "contradicted": true
       },
       {
         "dimension": "cultural",
-        "inputCount": 8,
+        "inputCount": 7,
         "sourceTypes": [
           "brainstorm",
           "integration",
           "framework"
         ],
         "topTags": [
-          "written communication",
-          "external data integration",
-          "community",
-          "awardee events",
-          "creative capital"
+          "arts",
+          "Urban Arts Movement",
+          "Cultural Community Practice",
+          "Global Arts Identity",
+          "international"
         ],
         "confirmed": true,
         "contradicted": true
       },
       {
         "dimension": "regional",
-        "inputCount": 8,
+        "inputCount": 7,
         "sourceTypes": [
           "brainstorm",
           "integration",
           "framework"
         ],
         "topTags": [
-          "written communication",
-          "external data integration",
-          "community",
-          "awardee events",
-          "creative capital"
+          "Chicago, USA",
+          "urban",
+          "grassroots",
+          "arts",
+          "community"
         ],
         "confirmed": true,
         "contradicted": true
@@ -1000,15 +978,25 @@
       }
     ],
     "namedEntitySummary": {
-      "totalPeople": 0,
-      "totalOrganizations": 0,
-      "totalPlaces": 1,
+      "totalPeople": 15,
+      "totalOrganizations": 29,
+      "totalPlaces": 20,
       "topPlaces": [
-        "Chicago, USA"
+        "chicago",
+        "washington",
+        "los angeles",
+        "phoenix",
+        "rome"
       ],
-      "topOrganizations": []
+      "topOrganizations": [
+        "LACMA",
+        "CA",
+        "CAAM",
+        "AZ",
+        "CT"
+      ]
     },
-    "computedAt": "2026-05-27T23:30:49.319Z"
+    "computedAt": "2026-05-28T00:55:28.202Z"
   },
-  "analyzedAt": "2026-05-27T23:30:49.324Z"
+  "analyzedAt": "2026-05-28T00:55:28.207Z"
 }

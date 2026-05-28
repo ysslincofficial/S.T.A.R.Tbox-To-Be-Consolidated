@@ -20,6 +20,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AiAnalysisResult,
   AnalysisResult,
   BrainstormItem,
   BrainstormItemInput,
@@ -38,10 +39,15 @@ import type {
   Integration,
   IntegrationInput,
   IntegrationUpdate,
+  InventoryItemsResponse,
+  InventoryRoundsResponse,
   InventorySummary,
+  ListInventoryItemsParams,
   Recommendation,
   RecommendationInput,
-  RecommendationUpdate
+  RecommendationUpdate,
+  SearchItemsParams,
+  SearchResponse
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -2338,5 +2344,467 @@ export const useRunAnalysis = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getRunAnalysisMutationOptions(options));
+    }
+
+export const getRunAiAnalysisUrl = () => {
+
+
+
+
+  return `/api/analyze/ai`
+}
+
+/**
+ * @summary Trigger AI-powered deep analysis (Layer 2)
+ */
+export const runAiAnalysis = async ( options?: RequestInit): Promise<AiAnalysisResult> => {
+
+  return customFetch<AiAnalysisResult>(getRunAiAnalysisUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getRunAiAnalysisMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runAiAnalysis>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof runAiAnalysis>>, TError,void, TContext> => {
+
+const mutationKey = ['runAiAnalysis'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof runAiAnalysis>>, void> = () => {
+
+
+          return  runAiAnalysis(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RunAiAnalysisMutationResult = NonNullable<Awaited<ReturnType<typeof runAiAnalysis>>>
+
+    export type RunAiAnalysisMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Trigger AI-powered deep analysis (Layer 2)
+ */
+export const useRunAiAnalysis = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runAiAnalysis>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof runAiAnalysis>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getRunAiAnalysisMutationOptions(options));
+    }
+
+export const getGetLatestAiAnalysisUrl = () => {
+
+
+
+
+  return `/api/analyze/ai`
+}
+
+/**
+ * @summary Get the latest AI analysis result
+ */
+export const getLatestAiAnalysis = async ( options?: RequestInit): Promise<AiAnalysisResult> => {
+
+  return customFetch<AiAnalysisResult>(getGetLatestAiAnalysisUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLatestAiAnalysisQueryKey = () => {
+    return [
+    `/api/analyze/ai`
+    ] as const;
+    }
+
+
+export const getGetLatestAiAnalysisQueryOptions = <TData = Awaited<ReturnType<typeof getLatestAiAnalysis>>, TError = ErrorType<ErrorResponse>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLatestAiAnalysis>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLatestAiAnalysisQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLatestAiAnalysis>>> = ({ signal }) => getLatestAiAnalysis({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLatestAiAnalysis>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLatestAiAnalysisQueryResult = NonNullable<Awaited<ReturnType<typeof getLatestAiAnalysis>>>
+export type GetLatestAiAnalysisQueryError = ErrorType<ErrorResponse>
+
+
+/**
+ * @summary Get the latest AI analysis result
+ */
+
+export function useGetLatestAiAnalysis<TData = Awaited<ReturnType<typeof getLatestAiAnalysis>>, TError = ErrorType<ErrorResponse>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLatestAiAnalysis>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLatestAiAnalysisQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getSearchItemsUrl = (params: SearchItemsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/search?${stringifiedParams}` : `/api/search`
+}
+
+/**
+ * @summary Full-text search across all indexed items
+ */
+export const searchItems = async (params: SearchItemsParams, options?: RequestInit): Promise<SearchResponse> => {
+
+  return customFetch<SearchResponse>(getSearchItemsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getSearchItemsQueryKey = (params?: SearchItemsParams,) => {
+    return [
+    `/api/search`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getSearchItemsQueryOptions = <TData = Awaited<ReturnType<typeof searchItems>>, TError = ErrorType<unknown>>(params: SearchItemsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof searchItems>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSearchItemsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof searchItems>>> = ({ signal }) => searchItems(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof searchItems>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type SearchItemsQueryResult = NonNullable<Awaited<ReturnType<typeof searchItems>>>
+export type SearchItemsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Full-text search across all indexed items
+ */
+
+export function useSearchItems<TData = Awaited<ReturnType<typeof searchItems>>, TError = ErrorType<unknown>>(
+ params: SearchItemsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof searchItems>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getSearchItemsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getListInventoryItemsUrl = (params?: ListInventoryItemsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/inventory/items?${stringifiedParams}` : `/api/inventory/items`
+}
+
+/**
+ * @summary Paginated browse of all indexed items
+ */
+export const listInventoryItems = async (params?: ListInventoryItemsParams, options?: RequestInit): Promise<InventoryItemsResponse> => {
+
+  return customFetch<InventoryItemsResponse>(getListInventoryItemsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListInventoryItemsQueryKey = (params?: ListInventoryItemsParams,) => {
+    return [
+    `/api/inventory/items`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListInventoryItemsQueryOptions = <TData = Awaited<ReturnType<typeof listInventoryItems>>, TError = ErrorType<unknown>>(params?: ListInventoryItemsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listInventoryItems>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListInventoryItemsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listInventoryItems>>> = ({ signal }) => listInventoryItems(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listInventoryItems>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListInventoryItemsQueryResult = NonNullable<Awaited<ReturnType<typeof listInventoryItems>>>
+export type ListInventoryItemsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Paginated browse of all indexed items
+ */
+
+export function useListInventoryItems<TData = Awaited<ReturnType<typeof listInventoryItems>>, TError = ErrorType<unknown>>(
+ params?: ListInventoryItemsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listInventoryItems>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListInventoryItemsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getListInventoryRoundsUrl = () => {
+
+
+
+
+  return `/api/inventory/rounds`
+}
+
+/**
+ * @summary Submission history grouped by week
+ */
+export const listInventoryRounds = async ( options?: RequestInit): Promise<InventoryRoundsResponse> => {
+
+  return customFetch<InventoryRoundsResponse>(getListInventoryRoundsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListInventoryRoundsQueryKey = () => {
+    return [
+    `/api/inventory/rounds`
+    ] as const;
+    }
+
+
+export const getListInventoryRoundsQueryOptions = <TData = Awaited<ReturnType<typeof listInventoryRounds>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listInventoryRounds>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListInventoryRoundsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listInventoryRounds>>> = ({ signal }) => listInventoryRounds({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listInventoryRounds>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListInventoryRoundsQueryResult = NonNullable<Awaited<ReturnType<typeof listInventoryRounds>>>
+export type ListInventoryRoundsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Submission history grouped by week
+ */
+
+export function useListInventoryRounds<TData = Awaited<ReturnType<typeof listInventoryRounds>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listInventoryRounds>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListInventoryRoundsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getSyncIntegrationUrl = (id: string,) => {
+
+
+
+
+  return `/api/integrations/${id}/sync`
+}
+
+/**
+ * @summary Re-sync an integration from its source
+ */
+export const syncIntegration = async (id: string, options?: RequestInit): Promise<Integration> => {
+
+  return customFetch<Integration>(getSyncIntegrationUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getSyncIntegrationMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof syncIntegration>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof syncIntegration>>, TError,{id: string}, TContext> => {
+
+const mutationKey = ['syncIntegration'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof syncIntegration>>, {id: string}> = (props) => {
+          const {id} = props ?? {};
+
+          return  syncIntegration(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SyncIntegrationMutationResult = NonNullable<Awaited<ReturnType<typeof syncIntegration>>>
+
+    export type SyncIntegrationMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Re-sync an integration from its source
+ */
+export const useSyncIntegration = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof syncIntegration>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof syncIntegration>>,
+        TError,
+        {id: string},
+        TContext
+      > => {
+      return useMutation(getSyncIntegrationMutationOptions(options));
     }
 

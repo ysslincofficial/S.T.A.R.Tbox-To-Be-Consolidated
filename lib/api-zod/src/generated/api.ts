@@ -605,3 +605,149 @@ export const RunAnalysisResponse = zod.object({
 })
 
 
+/**
+ * @summary Trigger AI-powered deep analysis (Layer 2)
+ */
+export const RunAiAnalysisResponse = zod.object({
+  "status": zod.enum(['pending', 'complete', 'error', 'unavailable']),
+  "analyzedAt": zod.string().nullable(),
+  "summary": zod.string().nullish(),
+  "recommendations": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "category": zod.enum(['business', 'community', 'cultural', 'regional', 'creative']),
+  "priority": zod.enum(['high', 'medium', 'low']),
+  "rationale": zod.string(),
+  "actions": zod.array(zod.string()),
+  "relatedResources": zod.array(zod.string()),
+  "status": zod.enum(['pending', 'in-progress', 'completed', 'dismissed']),
+  "score": zod.number(),
+  "source": zod.enum(['algorithmic', 'manual']),
+  "notes": zod.string().nullish(),
+  "createdAt": zod.string()
+})).optional(),
+  "message": zod.string().nullish()
+})
+
+
+/**
+ * @summary Get the latest AI analysis result
+ */
+export const GetLatestAiAnalysisResponse = zod.object({
+  "status": zod.enum(['pending', 'complete', 'error', 'unavailable']),
+  "analyzedAt": zod.string().nullable(),
+  "summary": zod.string().nullish(),
+  "recommendations": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "category": zod.enum(['business', 'community', 'cultural', 'regional', 'creative']),
+  "priority": zod.enum(['high', 'medium', 'low']),
+  "rationale": zod.string(),
+  "actions": zod.array(zod.string()),
+  "relatedResources": zod.array(zod.string()),
+  "status": zod.enum(['pending', 'in-progress', 'completed', 'dismissed']),
+  "score": zod.number(),
+  "source": zod.enum(['algorithmic', 'manual']),
+  "notes": zod.string().nullish(),
+  "createdAt": zod.string()
+})).optional(),
+  "message": zod.string().nullish()
+})
+
+
+/**
+ * @summary Full-text search across all indexed items
+ */
+export const SearchItemsQueryParams = zod.object({
+  "q": zod.coerce.string(),
+  "collection": zod.coerce.string().optional(),
+  "mode": zod.enum(['and', 'or']).optional(),
+  "limit": zod.coerce.number().optional(),
+  "offset": zod.coerce.number().optional()
+})
+
+export const SearchItemsResponse = zod.object({
+  "query": zod.string(),
+  "total": zod.number(),
+  "limit": zod.number(),
+  "offset": zod.number(),
+  "results": zod.array(zod.object({
+  "id": zod.string(),
+  "collection": zod.string(),
+  "title": zod.string(),
+  "type": zod.string(),
+  "createdAt": zod.string(),
+  "score": zod.number(),
+  "matchedTerms": zod.array(zod.string()),
+  "item": zod.object({
+
+}).passthrough().nullish()
+}))
+})
+
+
+/**
+ * @summary Paginated browse of all indexed items
+ */
+export const ListInventoryItemsQueryParams = zod.object({
+  "collection": zod.coerce.string().optional(),
+  "limit": zod.coerce.number().optional(),
+  "offset": zod.coerce.number().optional()
+})
+
+export const ListInventoryItemsResponse = zod.object({
+  "total": zod.number(),
+  "limit": zod.number(),
+  "offset": zod.number(),
+  "collection": zod.string(),
+  "items": zod.array(zod.object({
+  "id": zod.string(),
+  "collection": zod.string(),
+  "title": zod.string(),
+  "type": zod.string(),
+  "createdAt": zod.string(),
+  "indexedAt": zod.string().nullish(),
+  "termCount": zod.number().nullish(),
+  "item": zod.object({
+
+}).passthrough().nullish()
+}))
+})
+
+
+/**
+ * @summary Submission history grouped by week
+ */
+export const ListInventoryRoundsResponse = zod.object({
+  "total": zod.number(),
+  "rounds": zod.array(zod.object({
+  "round": zod.string(),
+  "weekOf": zod.string(),
+  "itemCount": zod.number(),
+  "collections": zod.object({
+
+}).passthrough()
+}))
+})
+
+
+/**
+ * @summary Re-sync an integration from its source
+ */
+export const SyncIntegrationParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const SyncIntegrationResponse = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "type": zod.enum(['url', 'rss', 'api', 'database']),
+  "url": zod.string(),
+  "status": zod.enum(['active', 'inactive', 'error']),
+  "lastSynced": zod.string().nullish(),
+  "tags": zod.array(zod.string()).optional(),
+  "notes": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+
+

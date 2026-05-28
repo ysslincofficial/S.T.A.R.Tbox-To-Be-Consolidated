@@ -510,3 +510,104 @@ export interface InventorySummary {
   designProfileExists?: boolean;
 }
 
+export type AiAnalysisResultStatus = typeof AiAnalysisResultStatus[keyof typeof AiAnalysisResultStatus];
+
+
+export const AiAnalysisResultStatus = {
+  pending: 'pending',
+  complete: 'complete',
+  error: 'error',
+  unavailable: 'unavailable',
+} as const;
+
+export interface AiAnalysisResult {
+  status: AiAnalysisResultStatus;
+  /** @nullable */
+  analyzedAt: string | null;
+  /** @nullable */
+  summary?: string | null;
+  recommendations?: Recommendation[];
+  /** @nullable */
+  message?: string | null;
+}
+
+export type SearchResultItemItem = { [key: string]: unknown } | null;
+
+export interface SearchResultItem {
+  id: string;
+  collection: string;
+  title: string;
+  type: string;
+  createdAt: string;
+  score: number;
+  matchedTerms: string[];
+  item?: SearchResultItemItem;
+}
+
+export interface SearchResponse {
+  query: string;
+  total: number;
+  limit: number;
+  offset: number;
+  results: SearchResultItem[];
+}
+
+export type InventoryItemEntryItem = { [key: string]: unknown } | null;
+
+export interface InventoryItemEntry {
+  id: string;
+  collection: string;
+  title: string;
+  type: string;
+  createdAt: string;
+  /** @nullable */
+  indexedAt?: string | null;
+  /** @nullable */
+  termCount?: number | null;
+  item?: InventoryItemEntryItem;
+}
+
+export interface InventoryItemsResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  collection: string;
+  items: InventoryItemEntry[];
+}
+
+export type InventoryRoundCollections = { [key: string]: unknown };
+
+export interface InventoryRound {
+  round: string;
+  weekOf: string;
+  itemCount: number;
+  collections: InventoryRoundCollections;
+}
+
+export interface InventoryRoundsResponse {
+  total: number;
+  rounds: InventoryRound[];
+}
+
+export type SearchItemsParams = {
+q: string;
+collection?: string;
+mode?: SearchItemsMode;
+limit?: number;
+offset?: number;
+};
+
+export type SearchItemsMode = typeof SearchItemsMode[keyof typeof SearchItemsMode];
+
+
+export const SearchItemsMode = {
+  and: 'and',
+  or: 'or',
+} as const;
+
+export type ListInventoryItemsParams = {
+collection?: string;
+limit?: number;
+offset?: number;
+};
+

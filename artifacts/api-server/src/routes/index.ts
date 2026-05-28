@@ -10,6 +10,7 @@ import designRouter from "./design";
 import inventoryRouter from "./inventory";
 import analyzeRouter from "./analyze";
 import aiAnalyzeRouter from "./ai-analyze";
+import searchRouter from "./search";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(designRouter);
 router.use(inventoryRouter);
 router.use(analyzeRouter);
 router.use(aiAnalyzeRouter);
+router.use(searchRouter);
 
 export default router;

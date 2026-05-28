@@ -4,7 +4,24 @@ import { runAnalysis } from "../lib/algorithm";
 import { syncIntegration } from "../lib/sync";
 import { extractEntities } from "../lib/sync/entity-extractor";
 import { extractTags, extractTopics } from "../lib/sync/tag-extractor";
+import { indexItem, removeFromIndex } from "../lib/search";
 import type { BrainstormItem, BrainstormEnrichment } from "../lib/algorithm/types";
+
+function buildFullText(item: BrainstormItem): string {
+  return [
+    item.title,
+    item.content ?? "",
+    item.notes ?? "",
+    item.tags.join(" "),
+    item.dimensions.join(" "),
+    item.enrichment?.extractedTags?.join(" ") ?? "",
+    item.enrichment?.entities?.places?.join(" ") ?? "",
+    item.enrichment?.entities?.organizations?.join(" ") ?? "",
+    item.enrichment?.entities?.people?.join(" ") ?? "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
 const router: IRouter = Router();
 
@@ -128,6 +145,7 @@ router.post("/brainstorm", async (req, res): Promise<void> => {
   const items = readCollection<BrainstormItem>("brainstorm");
   items.push(enriched);
   writeCollection("brainstorm", items);
+  indexItem(enriched.id, "brainstorm", enriched.title, buildFullText(enriched), enriched.type, enriched.createdAt);
 
   req.log.info(
     {
@@ -209,6 +227,7 @@ router.patch("/brainstorm/:id", async (req, res): Promise<void> => {
 
   items[idx] = final;
   writeCollection("brainstorm", items);
+  indexItem(final.id, "brainstorm", final.title, buildFullText(final), final.type, final.createdAt);
   req.log.info({ id }, "Brainstorm item updated — triggering analysis");
 
   const analysis = runAnalysis();
@@ -225,6 +244,7 @@ router.delete("/brainstorm/:id", async (req, res): Promise<void> => {
   }
   items.splice(idx, 1);
   writeCollection("brainstorm", items);
+  removeFromIndex(id);
   req.log.info({ id }, "Brainstorm item deleted — triggering analysis");
   runAnalysis();
   res.sendStatus(204);

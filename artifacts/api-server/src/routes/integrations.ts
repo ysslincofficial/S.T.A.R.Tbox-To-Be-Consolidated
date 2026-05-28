@@ -2,7 +2,24 @@ import { Router, type IRouter } from "express";
 import { readCollection, writeCollection, generateId } from "../lib/storage";
 import { runAnalysis } from "../lib/algorithm";
 import { syncIntegration } from "../lib/sync";
+import { indexItem, removeFromIndex } from "../lib/search";
 import type { Integration, IntegrationEnrichment } from "../lib/algorithm/types";
+
+function buildIntegrationFullText(item: Integration): string {
+  return [
+    item.name,
+    item.url,
+    item.notes ?? "",
+    (item.tags ?? []).join(" "),
+    item.enrichment?.categories?.join(" ") ?? "",
+    item.enrichment?.entities?.places?.join(" ") ?? "",
+    item.enrichment?.entities?.organizations?.join(" ") ?? "",
+    item.enrichment?.entities?.people?.join(" ") ?? "",
+    item.enrichment?.specialty ?? "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
 const router: IRouter = Router();
 
@@ -108,6 +125,8 @@ router.post("/integrations", async (req, res): Promise<void> => {
     Object.assign(item, current[idx]);
   }
 
+  indexItem(item.id, "integrations", item.name, buildIntegrationFullText(item), item.type, item.createdAt);
+
   req.log.info(
     {
       id: item.id,
@@ -169,6 +188,7 @@ router.patch("/integrations/:id", async (req, res): Promise<void> => {
 
   items[idx] = updated;
   writeCollection("integrations", items);
+  indexItem(updated.id, "integrations", updated.name, buildIntegrationFullText(updated), updated.type, updated.createdAt);
   req.log.info({ id }, "Integration updated — triggering analysis");
 
   const analysis = runAnalysis();
@@ -185,6 +205,7 @@ router.delete("/integrations/:id", async (req, res): Promise<void> => {
   }
   items.splice(idx, 1);
   writeCollection("integrations", items);
+  removeFromIndex(id);
   req.log.info({ id }, "Integration deleted — triggering analysis");
   runAnalysis();
   res.sendStatus(204);
@@ -234,6 +255,7 @@ router.post("/integrations/:id/sync", async (req, res): Promise<void> => {
   }
 
   writeCollection("integrations", items);
+  indexItem(items[idx].id, "integrations", items[idx].name, buildIntegrationFullText(items[idx]), items[idx].type, items[idx].createdAt);
 
   req.log.info(
     {

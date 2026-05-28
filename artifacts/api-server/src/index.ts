@@ -1,5 +1,6 @@
 import app from "./app";
 import { logger } from "./lib/logger";
+import { reindexAll } from "./lib/search/reindex";
 
 const rawPort = process.env["PORT"];
 
@@ -22,4 +23,10 @@ app.listen(port, (err) => {
   }
 
   logger.info({ port }, "Server listening");
+
+  // Re-index all existing items so search and inventory are populated
+  // immediately after startup. New items are indexed incrementally.
+  reindexAll({ info: (obj, msg) => logger.info(obj, msg) }).catch((e) => {
+    logger.error({ err: e }, "Startup re-index failed");
+  });
 });

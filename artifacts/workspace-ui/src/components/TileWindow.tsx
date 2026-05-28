@@ -1,24 +1,5 @@
 import { X } from "lucide-react";
 import type { PanelConfig } from "@/types/workspace";
-import { IdentityPanel } from "@/panels/IdentityPanel";
-import { CulturalFrameworksPanel } from "@/panels/CulturalFrameworksPanel";
-import { IntegrationsPanel } from "@/panels/IntegrationsPanel";
-import { BrainstormPanel } from "@/panels/BrainstormPanel";
-import { EcosystemPanel } from "@/panels/EcosystemPanel";
-import { RecommendationsPanel } from "@/panels/RecommendationsPanel";
-import { DesignPanel } from "@/panels/DesignPanel";
-import { InventoryPanel } from "@/panels/InventoryPanel";
-
-const PANEL_CONTENT: Record<string, React.ComponentType> = {
-  "identity": IdentityPanel,
-  "cultural-frameworks": CulturalFrameworksPanel,
-  "integrations": IntegrationsPanel,
-  "brainstorm": BrainstormPanel,
-  "ecosystem": EcosystemPanel,
-  "recommendations": RecommendationsPanel,
-  "design": DesignPanel,
-  "inventory": InventoryPanel,
-};
 
 interface TileWindowProps {
   panel: PanelConfig;
@@ -28,8 +9,7 @@ interface TileWindowProps {
 }
 
 export function TileWindow({ panel, isSelected, onSelect, onClose }: TileWindowProps) {
-  const { label, Icon, id } = panel;
-  const Content = PANEL_CONTENT[id];
+  const { label, Icon } = panel;
 
   return (
     <div
@@ -102,10 +82,8 @@ export function TileWindow({ panel, isSelected, onSelect, onClose }: TileWindowP
         </button>
       </div>
 
-      {/* Panel content */}
-      <div style={{ flex: 1, overflow: "hidden", background: "#ffffff" }}>
-        {Content ? <Content /> : null}
-      </div>
+      {/* Empty content area */}
+      <div style={{ flex: 1, background: "#ffffff" }} />
     </div>
   );
 }

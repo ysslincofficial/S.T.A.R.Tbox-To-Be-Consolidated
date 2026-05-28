@@ -159,5 +159,111 @@
       "enrichedAt": "2026-05-27T23:30:48.711Z"
     },
     "createdAt": "2026-05-27T23:30:48.265Z"
+  },
+  {
+    "id": "1779945821561-mljkece",
+    "title": "Test note from pipeline check",
+    "type": "doc",
+    "content": "We are building a community music platform focused on jazz and experimental sound. The platform will connect local musicians with venues and audiences in urban areas. Key themes: collaboration, improvisation, cultural preservation.",
+    "filePath": null,
+    "tags": [
+      "notes",
+      "arts & culture",
+      "music",
+      "community",
+      "technology",
+      "platform"
+    ],
+    "notes": null,
+    "dimensions": [],
+    "enrichment": {
+      "extractedTags": [
+        "arts & culture",
+        "music",
+        "community",
+        "technology",
+        "platform"
+      ],
+      "entities": {
+        "people": [],
+        "organizations": [],
+        "places": [],
+        "hashtags": [],
+        "mentions": [],
+        "urls": []
+      },
+      "detectedUrls": [],
+      "fetchedUrl": null,
+      "enrichedAt": "2026-05-28T05:23:41.571Z"
+    },
+    "createdAt": "2026-05-28T05:23:41.561Z"
+  },
+  {
+    "id": "1779945828506-z6cmmgd",
+    "title": "Pipeline test note",
+    "type": "doc",
+    "content": "Building a community music platform for jazz and experimental sound. Connects local musicians with venues in urban areas. Themes: collaboration, improvisation, cultural preservation.",
+    "filePath": null,
+    "tags": [
+      "notes",
+      "arts & culture",
+      "music",
+      "community",
+      "technology"
+    ],
+    "notes": null,
+    "dimensions": [],
+    "enrichment": {
+      "extractedTags": [
+        "arts & culture",
+        "music",
+        "community",
+        "technology"
+      ],
+      "entities": {
+        "people": [],
+        "organizations": [],
+        "places": [],
+        "hashtags": [],
+        "mentions": [],
+        "urls": []
+      },
+      "detectedUrls": [],
+      "fetchedUrl": null,
+      "enrichedAt": "2026-05-28T05:23:48.508Z"
+    },
+    "createdAt": "2026-05-28T05:23:48.506Z"
+  },
+  {
+    "id": "1779945832006-jy1or9y",
+    "title": "The Portal Tree Chronicles Season 1.pdf",
+    "type": "pdf",
+    "content": "File: The Portal Tree Chronicles Season 1.pdf (300.0 KB)",
+    "filePath": null,
+    "tags": [
+      "file-upload",
+      "pdf"
+    ],
+    "notes": "Uploaded file: The Portal Tree Chronicles Season 1.pdf | 300.0 KB | application/pdf",
+    "dimensions": [],
+    "enrichment": {
+      "extractedTags": [],
+      "entities": {
+        "people": [
+          "Tree Chronicles"
+        ],
+        "organizations": [
+          "KB"
+        ],
+        "places": [],
+        "hashtags": [],
+        "mentions": [],
+        "urls": []
+      },
+      "detectedUrls": [],
+      "fetchedUrl": null,
+      "enrichedAt": "2026-05-28T05:23:52.006Z"
+    },
+    "createdAt": "2026-05-28T05:23:52.005Z"
   }
 ]

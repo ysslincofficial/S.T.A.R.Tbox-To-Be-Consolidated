@@ -2,9 +2,11 @@
   "scores": [
     {
       "dimension": "business",
-      "score": 37.33,
-      "normalizedScore": 0.57,
+      "score": 40.48,
+      "normalizedScore": 0.6,
       "contributingTags": [
+        "connect local musicians with venues",
+        "media production",
         "written communication",
         "external data integration",
         "community",
@@ -14,18 +16,18 @@
         "innovative works",
         "artistic freedom",
         "individual artists",
-        "prize artists",
-        "research",
-        "artists"
+        "prize artists"
       ],
       "level": "strong",
       "confirmedByMultipleSources": true
     },
     {
       "dimension": "community",
-      "score": 55.65,
-      "normalizedScore": 0.85,
+      "score": 65.52,
+      "normalizedScore": 0.97,
       "contributingTags": [
+        "connect local musicians with venues",
+        "media production",
         "written communication",
         "external data integration",
         "community",
@@ -35,17 +37,15 @@
         "innovative works",
         "artistic freedom",
         "individual artists",
-        "prize artists",
-        "Urban Arts Movement",
-        "urban"
+        "prize artists"
       ],
       "level": "strong",
       "confirmedByMultipleSources": true
     },
     {
       "dimension": "cultural",
-      "score": 36.33,
-      "normalizedScore": 0.55,
+      "score": 43.89,
+      "normalizedScore": 0.65,
       "contributingTags": [
         "arts",
         "Urban Arts Movement",
@@ -65,8 +65,8 @@
     },
     {
       "dimension": "regional",
-      "score": 57.96,
-      "normalizedScore": 0.88,
+      "score": 58.8,
+      "normalizedScore": 0.87,
       "contributingTags": [
         "Chicago, USA",
         "urban",
@@ -86,9 +86,11 @@
     },
     {
       "dimension": "creative",
-      "score": 65.85,
+      "score": 67.25,
       "normalizedScore": 1,
       "contributingTags": [
+        "connect local musicians with venues",
+        "media production",
         "written communication",
         "external data integration",
         "community",
@@ -98,9 +100,7 @@
         "innovative works",
         "artistic freedom",
         "individual artists",
-        "prize artists",
-        "arts",
-        "Contemporary Arts Ecosystem"
+        "prize artists"
       ],
       "level": "strong",
       "confirmedByMultipleSources": true
@@ -179,17 +179,17 @@
       "Creative industry visual references"
     ],
     "rationale": "Arts sector identity calls for a gallery-inspired palette with strong contrast and expressive typography.",
-    "updatedAt": "2026-05-28T00:55:28.202Z"
+    "updatedAt": "2026-05-28T05:23:52.013Z"
   },
-  "summary": "Analysis based on 17 inputs across 5 dimensions. Strong coverage in: business, community, cultural, regional, creative. 2 ecosystem resource(s) available to support recommendations.",
+  "summary": "Analysis based on 20 inputs across 5 dimensions. Strong coverage in: business, community, cultural, regional, creative. 2 ecosystem resource(s) available to support recommendations.",
   "insights": {
-    "confidence": 0.76,
+    "confidence": 0.85,
     "confidenceLabel": "high",
     "coherence": 0.95,
     "coherenceLabel": "strong",
     "momentum": 1,
     "momentumLabel": "active",
-    "sourceDiversity": 0.75,
+    "sourceDiversity": 0.88,
     "coverageDensity": {
       "business": 12,
       "community": 12,
@@ -200,43 +200,43 @@
     "dimensionInsights": [
       {
         "dimension": "business",
-        "inputCount": 8,
+        "inputCount": 10,
         "sourceTypes": [
           "brainstorm",
           "integration",
           "framework"
         ],
         "topTags": [
+          "connect local musicians with venues",
+          "media production",
           "written communication",
           "external data integration",
-          "community",
-          "awardee events",
-          "creative capital"
+          "community"
         ],
         "confirmed": true,
         "contradicted": true
       },
       {
         "dimension": "community",
-        "inputCount": 8,
+        "inputCount": 10,
         "sourceTypes": [
           "brainstorm",
           "integration",
           "framework"
         ],
         "topTags": [
+          "connect local musicians with venues",
+          "media production",
           "written communication",
           "external data integration",
-          "community",
-          "awardee events",
-          "creative capital"
+          "community"
         ],
         "confirmed": true,
         "contradicted": true
       },
       {
         "dimension": "cultural",
-        "inputCount": 7,
+        "inputCount": 9,
         "sourceTypes": [
           "brainstorm",
           "integration",
@@ -254,7 +254,7 @@
       },
       {
         "dimension": "regional",
-        "inputCount": 7,
+        "inputCount": 9,
         "sourceTypes": [
           "brainstorm",
           "integration",
@@ -272,18 +272,18 @@
       },
       {
         "dimension": "creative",
-        "inputCount": 8,
+        "inputCount": 10,
         "sourceTypes": [
           "brainstorm",
           "integration",
           "framework"
         ],
         "topTags": [
+          "connect local musicians with venues",
+          "media production",
           "written communication",
           "external data integration",
-          "community",
-          "awardee events",
-          "creative capital"
+          "community"
         ],
         "confirmed": true,
         "contradicted": false
@@ -393,6 +393,10 @@
     ],
     "allTags": [
       {
+        "tag": "community",
+        "count": 6
+      },
+      {
         "tag": "awardee events",
         "count": 5
       },
@@ -421,7 +425,7 @@
         "count": 5
       },
       {
-        "tag": "community",
+        "tag": "music",
         "count": 4
       },
       {
@@ -462,6 +466,14 @@
       },
       {
         "tag": "grassroots",
+        "count": 3
+      },
+      {
+        "tag": "arts & culture",
+        "count": 3
+      },
+      {
+        "tag": "technology",
         "count": 3
       },
       {
@@ -585,11 +597,11 @@
         "count": 2
       },
       {
-        "tag": "music",
+        "tag": "chicago",
         "count": 2
       },
       {
-        "tag": "chicago",
+        "tag": "notes",
         "count": 2
       },
       {
@@ -681,14 +693,6 @@
         "count": 1
       },
       {
-        "tag": "arts & culture",
-        "count": 1
-      },
-      {
-        "tag": "technology",
-        "count": 1
-      },
-      {
         "tag": "design & creative",
         "count": 1
       },
@@ -698,6 +702,18 @@
       },
       {
         "tag": "finance",
+        "count": 1
+      },
+      {
+        "tag": "platform",
+        "count": 1
+      },
+      {
+        "tag": "file-upload",
+        "count": 1
+      },
+      {
+        "tag": "pdf",
         "count": 1
       },
       {
@@ -978,8 +994,8 @@
       }
     ],
     "namedEntitySummary": {
-      "totalPeople": 15,
-      "totalOrganizations": 29,
+      "totalPeople": 16,
+      "totalOrganizations": 30,
       "totalPlaces": 20,
       "topPlaces": [
         "chicago",
@@ -996,7 +1012,7 @@
         "CT"
       ]
     },
-    "computedAt": "2026-05-28T00:55:28.202Z"
+    "computedAt": "2026-05-28T05:23:52.013Z"
   },
-  "analyzedAt": "2026-05-28T00:55:28.207Z"
+  "analyzedAt": "2026-05-28T05:23:52.016Z"
 }

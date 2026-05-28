@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import { PANELS, type PanelId } from "@/types/workspace";
 import { TileWindow } from "@/components/TileWindow";
+import { LayoutGrid } from "lucide-react";
 
 export default function App() {
   const [openPanels, setOpenPanels] = useState<PanelId[]>([]);
@@ -39,18 +40,18 @@ export default function App() {
         background: "#ffffff",
         overflow: "hidden",
         fontFamily: "Inter, system-ui, sans-serif",
+        padding: "20px 24px 24px",
+        boxSizing: "border-box",
+        gap: 20,
       }}
     >
-      {/* ── Top bar: white background, independent black circles ── */}
+      {/* ── Circles: floating on white, no bar behind them ── */}
       <div
         style={{
-          background: "#ffffff",
-          borderBottom: "1px solid #e5e5e5",
-          padding: "14px 24px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: 20,
+          gap: 24,
           flexShrink: 0,
         }}
       >
@@ -64,40 +65,37 @@ export default function App() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: 6,
+                gap: 7,
                 background: "none",
                 border: "none",
                 cursor: "pointer",
                 padding: 0,
               }}
             >
-              {/* The solid black circle */}
               <div
                 style={{
-                  width: 44,
-                  height: 44,
+                  width: 46,
+                  height: 46,
                   borderRadius: "50%",
                   background: "#111111",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   boxShadow: isOpen
-                    ? "0 0 0 3px #111111, 0 0 0 5px #ffffff, 0 0 0 7px #111111"
-                    : "0 1px 4px rgba(0,0,0,0.18)",
+                    ? "0 0 0 2px #ffffff, 0 0 0 4px #111111"
+                    : "0 2px 6px rgba(0,0,0,0.20)",
                   transition: "box-shadow 0.15s ease",
-                  flexShrink: 0,
                 }}
               >
-                <Icon size={18} color="#ffffff" strokeWidth={1.8} />
+                <Icon size={19} color="#ffffff" strokeWidth={1.75} />
               </div>
-              {/* Label */}
               <span
                 style={{
                   fontSize: 9,
                   fontWeight: 600,
                   letterSpacing: "0.06em",
                   textTransform: "uppercase",
-                  color: isOpen ? "#111111" : "#888888",
+                  color: isOpen ? "#111111" : "#999999",
                   whiteSpace: "nowrap",
                   transition: "color 0.15s ease",
                 }}
@@ -109,29 +107,58 @@ export default function App() {
         })}
       </div>
 
-      {/* ── Workspace: independent white area ── */}
+      {/* ── Workspace: an OS-style window sitting on white ── */}
       <div
         style={{
           flex: 1,
-          background: "#f0f0f0",
-          padding: 16,
+          display: "flex",
+          flexDirection: "column",
+          border: "1px solid #c8c8c8",
+          borderRadius: 6,
+          boxShadow: "0 8px 40px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08)",
           overflow: "hidden",
+          background: "#ffffff",
+          minHeight: 0,
         }}
-        onClick={() => setSelectedPanel(null)}
       >
-        {/* The actual workspace container */}
+        {/* Window title bar */}
         <div
           style={{
-            width: "100%",
-            height: "100%",
+            height: 36,
+            flexShrink: 0,
             background: "#ffffff",
-            border: "1px solid #d8d8d8",
-            borderRadius: 6,
-            overflow: "hidden",
+            borderBottom: "1px solid #e0e0e0",
+            display: "flex",
+            alignItems: "center",
+            paddingInline: 12,
+            gap: 8,
+          }}
+        >
+          <LayoutGrid size={13} color="#888888" strokeWidth={1.8} />
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 500,
+              color: "#555555",
+              letterSpacing: "0.01em",
+            }}
+          >
+            Workspace
+          </span>
+        </div>
+
+        {/* Window content area */}
+        <div
+          style={{
+            flex: 1,
             display: "flex",
             flexDirection: "row",
-            boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+            gap: 8,
+            padding: 8,
+            background: "#ffffff",
+            overflow: "hidden",
           }}
+          onClick={() => setSelectedPanel(null)}
         >
           {openPanels.length === 0 ? (
             <div
@@ -146,11 +173,11 @@ export default function App() {
               }}
             >
               <svg
-                width="32"
-                height="32"
+                width="28"
+                height="28"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#cccccc"
+                stroke="#d0d0d0"
                 strokeWidth="1.5"
               >
                 <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -158,19 +185,18 @@ export default function App() {
                 <rect x="3" y="14" width="7" height="7" rx="1" />
                 <rect x="14" y="14" width="7" height="7" rx="1" />
               </svg>
-              <span style={{ fontSize: 13, color: "#bbbbbb" }}>
+              <span style={{ fontSize: 12, color: "#cccccc" }}>
                 Open a panel to get started
               </span>
             </div>
           ) : (
-            openPanels.map((id, idx) => {
+            openPanels.map((id) => {
               const panel = PANELS.find((p) => p.id === id)!;
               return (
                 <TileWindow
                   key={id}
                   panel={panel}
                   isSelected={selectedPanel === id}
-                  isLast={idx === openPanels.length - 1}
                   onSelect={() => setSelectedPanel(id)}
                   onClose={() => handleClose(id)}
                 />

@@ -4,15 +4,15 @@ import type { PanelConfig } from "@/types/workspace";
 interface TileWindowProps {
   panel: PanelConfig;
   isSelected: boolean;
-  isLast: boolean;
   onSelect: () => void;
   onClose: () => void;
 }
 
-export function TileWindow({ panel, isSelected, isLast, onSelect, onClose }: TileWindowProps) {
+export function TileWindow({ panel, isSelected, onSelect, onClose }: TileWindowProps) {
   const { label, Icon } = panel;
 
   return (
+    /* Each panel is its own independent window with frame + shadow */
     <div
       style={{
         flex: 1,
@@ -20,41 +20,47 @@ export function TileWindow({ panel, isSelected, isLast, onSelect, onClose }: Til
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        borderRight: isLast ? "none" : "1px solid #e0e0e0",
-        outline: isSelected ? "2px solid #111111" : "none",
-        outlineOffset: "-2px",
+        border: isSelected ? "1px solid #888888" : "1px solid #c8c8c8",
+        borderRadius: 5,
+        boxShadow: isSelected
+          ? "0 4px 16px rgba(0,0,0,0.14), 0 1px 4px rgba(0,0,0,0.10)"
+          : "0 2px 8px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06)",
+        overflow: "hidden",
         background: "#ffffff",
         cursor: "default",
+        transition: "border-color 0.12s, box-shadow 0.12s",
       }}
       onClick={(e) => {
         e.stopPropagation();
         onSelect();
       }}
     >
-      {/* Title bar */}
+      {/* Window title bar */}
       <div
         style={{
-          height: 38,
+          height: 34,
           flexShrink: 0,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          paddingInline: 12,
+          paddingInline: 10,
           background: "#111111",
-          borderBottom: isSelected ? "2px solid #4a90e2" : "2px solid transparent",
+          borderBottom: isSelected
+            ? "2px solid #4a90e2"
+            : "2px solid transparent",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}>
           <Icon
-            size={13}
+            size={12}
             strokeWidth={1.8}
-            style={{ color: "#ffffff", flexShrink: 0, opacity: 0.8 }}
+            style={{ color: "rgba(255,255,255,0.75)", flexShrink: 0 }}
           />
           <span
             style={{
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: "0.06em",
+              letterSpacing: "0.055em",
               textTransform: "uppercase",
               color: "#ffffff",
               overflow: "hidden",
@@ -72,8 +78,8 @@ export function TileWindow({ panel, isSelected, isLast, onSelect, onClose }: Til
             onClose();
           }}
           style={{
-            width: 20,
-            height: 20,
+            width: 18,
+            height: 18,
             borderRadius: 3,
             border: "none",
             background: "transparent",
@@ -81,26 +87,27 @@ export function TileWindow({ panel, isSelected, isLast, onSelect, onClose }: Til
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "rgba(255,255,255,0.5)",
+            color: "rgba(255,255,255,0.45)",
             flexShrink: 0,
-            marginLeft: 8,
+            marginLeft: 6,
+            transition: "background 0.1s, color 0.1s",
           }}
           onMouseEnter={(e) => {
             const btn = e.currentTarget as HTMLButtonElement;
-            btn.style.background = "rgba(255,80,80,0.25)";
-            btn.style.color = "#ff6b6b";
+            btn.style.background = "rgba(255,60,60,0.28)";
+            btn.style.color = "#ff7070";
           }}
           onMouseLeave={(e) => {
             const btn = e.currentTarget as HTMLButtonElement;
             btn.style.background = "transparent";
-            btn.style.color = "rgba(255,255,255,0.5)";
+            btn.style.color = "rgba(255,255,255,0.45)";
           }}
         >
-          <X size={11} strokeWidth={2.5} />
+          <X size={10} strokeWidth={2.5} />
         </button>
       </div>
 
-      {/* Content area — empty for now */}
+      {/* Window content — empty placeholder */}
       <div style={{ flex: 1, overflow: "auto", background: "#ffffff" }} />
     </div>
   );

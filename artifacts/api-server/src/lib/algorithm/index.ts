@@ -36,31 +36,16 @@ export function runAnalysis(): AnalysisResult {
   const brainstorm = readCollection<BrainstormItem>("brainstorm");
   const integrations = readCollection<Integration>("integrations");
 
-  // Step 1: Auto-build identity — preserve manually-set fields if present
+  // Step 1: Auto-build identity entirely from brainstorm + integration inputs.
+  // Identity is never manually set — it is always derived from what the user
+  // puts into the system. Preserve the stable id and createdAt across runs.
   const existingIdentity = readSingleton<Identity>("identity");
-  const autoIdentity = buildIdentityFromContent(
+  const identity = buildIdentityFromContent(
     brainstorm,
     integrations,
     existingIdentity?.id,
     existingIdentity?.createdAt,
   );
-
-  // Detect if identity was manually set (name doesn't match auto-generated patterns)
-  const autoPatterns = ["Project Profile", "No inputs yet"];
-  const isManuallySet = existingIdentity !== null &&
-    !autoPatterns.some((p) => existingIdentity.name.includes(p));
-
-  const identity: Identity = isManuallySet
-    ? {
-        ...autoIdentity,
-        // Preserve user-set fields
-        name: existingIdentity!.name,
-        role: existingIdentity!.role,
-        sector: existingIdentity!.sector ?? autoIdentity.sector,
-        region: existingIdentity!.region ?? autoIdentity.region,
-      }
-    : autoIdentity;
-
   writeSingleton("identity", identity);
 
   // Step 2: Auto-derive cultural frameworks from identity + content

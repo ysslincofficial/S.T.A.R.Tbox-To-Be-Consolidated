@@ -1,24 +1,16 @@
 import {
-  User,
-  Globe,
-  Plug,
   Lightbulb,
-  Network,
-  BadgeCheck,
-  Palette,
-  Archive,
+  Plug,
+  Globe,
+  BarChart3,
   type LucideIcon,
 } from "lucide-react";
 
 export type PanelId =
-  | "identity"
-  | "cultural-frameworks"
-  | "integrations"
   | "brainstorm"
-  | "ecosystem"
-  | "recommendations"
-  | "design"
-  | "inventory";
+  | "integrations"
+  | "cultural-frameworks"
+  | "analyze";
 
 export interface CardDef {
   id: string;
@@ -32,17 +24,27 @@ export interface PanelConfig {
   cards: CardDef[];
 }
 
+// These are the only panels exposed in the workspace UI. The other profile,
+// ecosystem, recommendation, design, and inventory code remains available in
+// the application and backend but is intentionally not surfaced here yet.
 export const PANELS: PanelConfig[] = [
   {
-    id: "identity",
-    label: "Identity",
-    Icon: User,
+    id: "brainstorm",
+    label: "Brainstorm",
+    Icon: Lightbulb,
     cards: [
-      { id: "profile", label: "Profile" },
-      { id: "goals", label: "Goals" },
-      { id: "strengths", label: "Strengths" },
-      { id: "interests", label: "Interests" },
-      { id: "region", label: "Region" },
+      { id: "notes", label: "Notes" },
+      { id: "file-upload", label: "File Upload" },
+    ],
+  },
+  {
+    id: "integrations",
+    label: "Integrations",
+    Icon: Plug,
+    cards: [
+      { id: "url-scraper", label: "URL Scraper" },
+      { id: "api-keys", label: "API Keys" },
+      { id: "database", label: "Database" },
     ],
   },
   {
@@ -58,64 +60,9 @@ export const PANELS: PanelConfig[] = [
     ],
   },
   {
-    id: "integrations",
-    label: "Integrations",
-    Icon: Plug,
-    cards: [
-      { id: "url-scraper", label: "URL Scraper" },
-      { id: "api-keys", label: "API Keys" },
-      { id: "database", label: "Database" },
-    ],
-  },
-  {
-    id: "brainstorm",
-    label: "Brainstorm",
-    Icon: Lightbulb,
-    cards: [
-      { id: "notes", label: "Notes" },
-      { id: "file-upload", label: "File Upload" },
-    ],
-  },
-  {
-    id: "ecosystem",
-    label: "Ecosystem",
-    Icon: Network,
-    cards: [
-      { id: "partners", label: "Partners" },
-      { id: "funding", label: "Funding" },
-      { id: "tools", label: "Tools" },
-      { id: "community", label: "Community" },
-      { id: "networks", label: "Networks" },
-    ],
-  },
-  {
-    id: "recommendations",
-    label: "Recommendations",
-    Icon: BadgeCheck,
-    cards: [
-      { id: "high", label: "High Priority" },
-      { id: "medium", label: "Medium Priority" },
-      { id: "low", label: "Low Priority" },
-      { id: "ai", label: "AI Generated" },
-      { id: "pending", label: "Pending" },
-    ],
-  },
-  {
-    id: "design",
-    label: "Design",
-    Icon: Palette,
-    cards: [
-      { id: "colors", label: "Colors" },
-      { id: "typography", label: "Typography" },
-      { id: "layout", label: "Layout" },
-      { id: "components", label: "Components" },
-      { id: "brand", label: "Brand" },
-    ],
-  },
-  {
-    id: "inventory",
-    label: "Inventory",
-    Icon: Archive,
-    cards: [],
+    id: "analyze",
+    label: "Analyze",
+    Icon: BarChart3,
+    cards: [{ id: "latest", label: "Latest Analysis" }],
   },
 ];

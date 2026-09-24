@@ -10,6 +10,8 @@ interface UploadEntry {
   status: "pending" | "reading" | "uploading" | "analysing" | "done" | "error";
   errorMsg?: string;
   analysis?: Record<string, unknown>;
+  fileId?: string;
+  previewUrl?: string;
 }
 
 function fmtSize(bytes: number) {
@@ -20,16 +22,11 @@ function fmtSize(bytes: number) {
 
 function guessType(mimeType: string, name: string): string {
   if (mimeType.startsWith("image/")) return "image";
-  if (mimeType.includes("pdf")) return "pdf";
-  if (mimeType.includes("audio")) return "audio";
-  if (mimeType.includes("video")) return "video";
-  if (mimeType.includes("json") || mimeType.includes("csv") || mimeType.includes("text")) return "text";
-  const ext = name.split(".").pop()?.toLowerCase() ?? "";
-  if (["jpg","jpeg","png","gif","webp","svg"].includes(ext)) return "image";
-  if (ext === "pdf") return "pdf";
-  if (["mp3","wav","ogg","flac"].includes(ext)) return "audio";
-  if (["mp4","mov","avi","webm"].includes(ext)) return "video";
-  if (["txt","md","csv","json","xml","yaml","yml","ts","tsx","js","jsx","py"].includes(ext)) return "text";
+  if (mimeType.includes("pdf") || name.toLowerCase().endsWith(".pdf")) return "pdf";
+  if (mimeType.includes("audio") || /\.(mp3|wav|ogg|flac|m4a)$/i.test(name)) return "audio";
+  if (mimeType.includes("video") || /\.(mp4|mov|avi|webm|mkv)$/i.test(name)) return "video";
+  if (mimeType.includes("json") || mimeType.includes("csv") || mimeType.includes("text") || /\.(txt|md|csv|json|xml|yaml|yml|ts|tsx|js|jsx|py|sql|sh)$/i.test(name)) return "text";
+  if (/\.(doc|docx|rtf)$/i.test(name)) return "doc";
   return "doc";
 }
 
@@ -44,29 +41,29 @@ function FileIcon({ mimeType }: { mimeType: string }) {
 }
 
 const STATUS_LABELS: Record<string, string> = {
-  pending:   "Queued",
-  reading:   "Reading…",
+  pending: "Queued",
+  reading: "Reading…",
   uploading: "Uploading…",
   analysing: "Analysing…",
-  done:      "Analysed",
-  error:     "Error",
+  done: "Saved",
+  error: "Error",
 };
 
 const STATUS_COLOR: Record<string, string> = {
-  pending:   "#aaaaaa",
-  reading:   "#2196f3",
+  pending: "#aaaaaa",
+  reading: "#2196f3",
   uploading: "#9c27b0",
   analysing: "#ff9800",
-  done:      "#4caf50",
-  error:     "#f44336",
+  done: "#4caf50",
+  error: "#f44336",
 };
 
-function readFileAsText(file: File): Promise<string> {
+function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
+    reader.onload = () => resolve(String(reader.result));
     reader.onerror = () => reject(new Error("Could not read file"));
-    reader.readAsText(file);
+    reader.readAsDataURL(file);
   });
 }
 
@@ -83,60 +80,43 @@ export function FileUploaderCard() {
   async function processFile(file: File) {
     const id = `${Date.now()}-${file.name}`;
     const entry: UploadEntry = {
-      id, name: file.name, size: file.size,
+      id,
+      name: file.name,
+      size: file.size,
       mimeType: file.type || "application/octet-stream",
       status: "reading",
     };
     setEntries((p) => [...p, entry]);
 
-    const itemType = guessType(file.type, file.name);
-    let content = `File: ${file.name} (${fmtSize(file.size)})`;
-
-    // Try to read text content from readable files
-    const isReadable =
-      file.type.startsWith("text/") ||
-      file.type.includes("json") ||
-      file.type.includes("csv") ||
-      file.type.includes("xml") ||
-      file.type.includes("yaml") ||
-      ["txt","md","csv","json","xml","yaml","ts","tsx","js","jsx","py","sh","sql"].includes(
-        file.name.split(".").pop()?.toLowerCase() ?? ""
-      );
-
-    if (isReadable && file.size < 500_000) {
-      try {
-        const text = await readFileAsText(file);
-        content = text.slice(0, 8000); // cap at 8KB of text for the backend
-      } catch {
-        // fall back to metadata-only content
-      }
-    }
-
-    patch(id, { status: "uploading" });
-
     try {
-      const r = await fetch("/api/brainstorm", {
+      const dataUrl = await readFileAsDataUrl(file);
+      patch(id, { status: "uploading" });
+
+      const response = await fetch("/api/files", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          title: file.name,
-          content,
-          type: itemType,
-          tags: ["file-upload", itemType, file.name.split(".").pop()?.toLowerCase() ?? ""],
-          notes: `Uploaded file: ${file.name} | ${fmtSize(file.size)} | ${file.type || "unknown type"}`,
+          name: file.name,
+          mimeType: file.type || "application/octet-stream",
+          size: file.size,
+          contentBase64: dataUrl,
+          type: guessType(file.type, file.name),
         }),
       });
 
-      if (!r.ok) {
-        const err = await r.json().catch(() => ({ error: r.statusText }));
-        throw new Error(err.error ?? r.statusText);
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({ error: response.statusText }));
+        throw new Error(err.error ?? response.statusText);
       }
 
-      patch(id, { status: "analysing" });
-      const data = await r.json();
+      const data = await response.json();
+      const fileId = data.file?.id ?? data.item?.id;
+      const previewUrl = fileId ? `/api/files/${fileId}` : undefined;
 
       patch(id, {
         status: "done",
+        fileId,
+        previewUrl,
         analysis: data.analysis ?? null,
       });
       setExpanded(id);
@@ -157,7 +137,6 @@ export function FileUploaderCard() {
 
   return (
     <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 10 }}>
-      {/* Drop zone */}
       <div
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
@@ -174,65 +153,84 @@ export function FileUploaderCard() {
       >
         <Upload size={18} strokeWidth={1.5} style={{ color: dragging ? "#111111" : "#bbbbbb" }} />
         <span style={{ fontSize: 12, color: "#888888" }}>
-          {dragging ? "Drop to upload & analyse" : "Click or drag files to upload"}
+          {dragging ? "Drop to upload into inventory" : "Click or drag files to upload"}
         </span>
         <span style={{ fontSize: 10, color: "#cccccc" }}>
-          Text files are read and analysed · Any file type accepted
+          PDFs, images, text files and CSVs stay in the inventory and remain viewable
         </span>
       </div>
 
       <input ref={inputRef} type="file" multiple style={{ display: "none" }} onChange={(e) => addFiles(e.target.files)} />
 
-      {/* File entries */}
-      {entries.map((f) => (
-        <div key={f.id} style={{ border: "1px solid #eeeeee", borderRadius: 3, overflow: "hidden" }}>
-          {/* Row */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 10px", background: "#fafafa", cursor: f.analysis ? "pointer" : "default" }}
-            onClick={() => f.analysis && setExpanded(expanded === f.id ? null : f.id)}>
-            <FileIcon mimeType={f.mimeType} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: "#111111", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {f.name}
+      {entries.map((f) => {
+        const isImage = f.mimeType.startsWith("image/") || /\.(png|jpg|jpeg|gif|webp|svg)$/i.test(f.name);
+        const isPdf = f.mimeType.includes("pdf") || /\.pdf$/i.test(f.name);
+
+        return (
+          <div key={f.id} style={{ border: "1px solid #eeeeee", borderRadius: 3, overflow: "hidden" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 10px", background: "#fafafa", cursor: "default" }}>
+              <FileIcon mimeType={f.mimeType} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: "#111111", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {f.name}
+                </div>
+                <div style={{ fontSize: 10, color: "#aaaaaa" }}>{fmtSize(f.size)}</div>
               </div>
-              <div style={{ fontSize: 10, color: "#aaaaaa" }}>{fmtSize(f.size)}</div>
+
+              <div style={{ display: "flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
+                {(f.status === "reading" || f.status === "uploading" || f.status === "analysing") && (
+                  <Loader2 size={11} style={{ color: STATUS_COLOR[f.status], animation: "spin 1s linear infinite" }} />
+                )}
+                {f.status === "analysing" && (
+                  <FlaskConical size={11} style={{ color: "#ff9800" }} />
+                )}
+                <span style={{ fontSize: 9, fontWeight: 700, color: STATUS_COLOR[f.status], textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  {STATUS_LABELS[f.status]}
+                </span>
+              </div>
+
+              <button onClick={(e) => { e.stopPropagation(); remove(f.id); }}
+                style={{ background: "none", border: "none", cursor: "pointer", color: "#cccccc", padding: 0, display: "flex", flexShrink: 0 }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#cc3333")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#cccccc")}>
+                <X size={11} strokeWidth={2.5} />
+              </button>
             </div>
 
-            {/* Status */}
-            <div style={{ display: "flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
-              {(f.status === "reading" || f.status === "uploading" || f.status === "analysing") && (
-                <Loader2 size={11} style={{ color: STATUS_COLOR[f.status], animation: "spin 1s linear infinite" }} />
-              )}
-              {f.status === "analysing" && (
-                <FlaskConical size={11} style={{ color: "#ff9800" }} />
-              )}
-              <span style={{ fontSize: 9, fontWeight: 700, color: STATUS_COLOR[f.status], textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                {STATUS_LABELS[f.status]}
-              </span>
-            </div>
+            {f.status === "error" && f.errorMsg && (
+              <div style={{ padding: "6px 10px", fontSize: 11, color: "#e53935", background: "#fff0f0" }}>
+                {f.errorMsg}
+              </div>
+            )}
 
-            <button onClick={(e) => { e.stopPropagation(); remove(f.id); }}
-              style={{ background: "none", border: "none", cursor: "pointer", color: "#cccccc", padding: 0, display: "flex", flexShrink: 0 }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#cc3333")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#cccccc")}>
-              <X size={11} strokeWidth={2.5} />
-            </button>
+            {f.status === "done" && f.previewUrl && expanded === f.id && (
+              <div style={{ padding: "0 10px 10px", display: "flex", flexDirection: "column", gap: 8 }}>
+                <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <a href={f.previewUrl} target="_blank" rel="noreferrer" style={{ fontSize: 11, color: "#111111", fontWeight: 600 }}>
+                    Open file
+                  </a>
+                </div>
+
+                {isImage ? (
+                  <img src={f.previewUrl} alt={f.name} style={{ maxWidth: "100%", maxHeight: 220, border: "1px solid #eeeeee", background: "#fafafa", objectFit: "contain" }} />
+                ) : isPdf ? (
+                  <iframe src={f.previewUrl} title={f.name} style={{ width: "100%", minHeight: 220, border: "1px solid #eeeeee", background: "#fafafa" }} />
+                ) : (
+                  <div style={{ padding: "8px 10px", border: "1px solid #eeeeee", background: "#fafafa", fontSize: 11, color: "#666666" }}>
+                    File saved in inventory — open it in a new tab to view the original content.
+                  </div>
+                )}
+              </div>
+            )}
+
+            {f.status === "done" && f.analysis && expanded === f.id && (
+              <div style={{ padding: "0 10px 10px" }}>
+                <AnalysisFeedback analysis={f.analysis as any} />
+              </div>
+            )}
           </div>
-
-          {/* Error message */}
-          {f.status === "error" && f.errorMsg && (
-            <div style={{ padding: "6px 10px", fontSize: 11, color: "#e53935", background: "#fff0f0" }}>
-              {f.errorMsg}
-            </div>
-          )}
-
-          {/* Analysis result (expandable) */}
-          {f.status === "done" && f.analysis && expanded === f.id && (
-            <div style={{ padding: "0 10px 10px" }}>
-              <AnalysisFeedback analysis={f.analysis as any} />
-            </div>
-          )}
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

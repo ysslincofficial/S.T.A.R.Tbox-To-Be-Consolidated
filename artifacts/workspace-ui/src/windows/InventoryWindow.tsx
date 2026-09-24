@@ -9,6 +9,12 @@ interface InventoryItem {
   title: string;
   type: string;
   createdAt: string;
+  item?: {
+    id?: string;
+    filePath?: string | null;
+    type?: string;
+    title?: string;
+  } | null;
 }
 
 const COLLECTION_LABEL: Record<string, string> = {
@@ -18,6 +24,10 @@ const COLLECTION_LABEL: Record<string, string> = {
   ecosystem: "Ecosystem",
   recommendations: "Recommendation",
 };
+
+function canOpenInBrowser(type: string): boolean {
+  return ["image", "pdf", "text", "doc", "audio", "video"].includes(type);
+}
 
 export function InventoryWindow() {
   const [items, setItems] = useState<InventoryItem[]>([]);
@@ -44,6 +54,14 @@ export function InventoryWindow() {
     return items;
   }, [items, sort]);
 
+  const openItem = (item: InventoryItem) => {
+    if (item.collection !== "brainstorm") return;
+    const type = item.item?.type ?? item.type;
+    if (!canOpenInBrowser(type)) return;
+    const itemId = item.item?.id ?? item.id;
+    window.open(`/api/files/${itemId}`, "_blank", "noopener,noreferrer");
+  };
+
   if (loading) return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", gap: 8, color: "#bbbbbb" }}>
       <Loader2 size={14} style={{ animation: "spin 1s linear infinite" }} />
@@ -59,8 +77,6 @@ export function InventoryWindow() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
-
-      {/* ── Sort dropdown ── */}
       <div style={{
         flexShrink: 0, padding: "7px 10px",
         borderBottom: "1px solid #f0f0f0",
@@ -87,7 +103,6 @@ export function InventoryWindow() {
         <span style={{ marginLeft: "auto", fontSize: 10, color: "#cccccc" }}>{total} items</span>
       </div>
 
-      {/* ── Plain title list ── */}
       <div style={{ flex: 1, overflowY: "auto", padding: "6px 8px" }}>
         {sorted.length === 0 ? (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", fontSize: 11, color: "#cccccc" }}>
@@ -97,6 +112,7 @@ export function InventoryWindow() {
           sorted.map((item, i) => {
             const prev = sorted[i - 1];
             const showGroup = sort === "subject" && (i === 0 || prev.collection !== item.collection);
+            const canOpen = item.collection === "brainstorm" && canOpenInBrowser(item.item?.type ?? item.type);
             return (
               <div key={item.id}>
                 {showGroup && (
@@ -105,15 +121,18 @@ export function InventoryWindow() {
                   </div>
                 )}
                 <div
+                  onClick={() => canOpen && openItem(item)}
                   style={{
                     padding: "6px 8px", borderRadius: 3, marginBottom: 2,
-                    background: "#ffffff", border: "1px solid #f0f0f0",
+                    background: canOpen ? "#f8f8f8" : "#ffffff", border: "1px solid #f0f0f0",
                     fontSize: 12, color: "#111111",
                     overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
                     transition: "border-color 0.1s",
+                    cursor: canOpen ? "pointer" : "default",
                   }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = "#d0d0d0"; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = "#f0f0f0"; }}
+                  onMouseEnter={(e) => { if (canOpen) (e.currentTarget as HTMLDivElement).style.borderColor = "#d0d0d0"; }}
+                  onMouseLeave={(e) => { if (canOpen) (e.currentTarget as HTMLDivElement).style.borderColor = "#f0f0f0"; }}
+                  title={canOpen ? "Open file" : undefined}
                 >
                   {item.title}
                 </div>

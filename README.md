@@ -1,7 +1,7 @@
-# Earlier S.T.A.R.Tbox Repository
+# Earlier S.T.A.R.Tbox Source
 
-This repository contains an earlier S.T.A.R.Tbox development source retained for reference and consolidation. It is not the current project gateway or the active development focus.
+This repository contains an earlier S.T.A.R.Tbox development source retained for reference and consolidation. It is not the active development repository. For the current setup, commands, and implemented behavior, use the [current-focus repository](https://github.com/ysslincofficial/STARTbox-Current-Focus#readme).
 
-**MAPS is part of S.T.A.R.Tbox:** it is the lightweight, quick-start guide to the project's thinking process, available as a standalone HTML document.
+The project-level mission, the relationship to MAPS, and related repositories are documented separately in the [S.T.A.R.Tbox project overview](https://github.com/ysslincofficial/STARTbox-Current-Focus/blob/main/PROJECT_OVERVIEW.md).
 
-For the current project overview, status, related repositories, and the single governing STARTbox project license, see the [S.T.A.R.Tbox project gateway](https://github.com/ysslincofficial/STARTbox-Current-Focus). For active software work, use the [current-focus repository](https://github.com/ysslincofficial/STARTbox-Current-Focus).
+This repository has its own older dependency manifest and development setup. Check its `package.json`, lockfile, and `.env` requirements before attempting to install or run it; current development instructions for the active prototype do not apply to this earlier source.

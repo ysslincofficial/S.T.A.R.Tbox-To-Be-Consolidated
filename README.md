@@ -8,7 +8,7 @@ This repository has its own older dependency manifest and development setup. Che
 
 ## What support enables
 
-Support helps us preserve and consolidate earlier S.T.A.R.Tbox work while active development continues in the current-focus repository. Funding can support documentation, migration, and the continued development of the project's analytical tools.
+Support can help document and preserve this earlier S.T.A.R.Tbox codebase while active work continues in the current-focus repository. This is a legacy source, not the current software setup or the project's active release.
 
 We share what is working, what remains experimental, and what we are working toward.
 
